@@ -1,10 +1,12 @@
 ---
 name: create-worktree
-description: Create a Git worktree from a worktree name and branch name, in the repo's sibling "-worktrees" directory. Use this skill whenever the user asks to create, add, initialise, or set up a worktree, especially when the source repository is the sibling directory whose name matches the parent without the "-worktrees" suffix.
+description: Feature work happens in a worktree made with this skill, never in the main checkout. Create a Git worktree from a worktree name and branch name, in the repo's sibling "-worktrees" directory. Use this skill whenever the user asks to create, add, initialise, or set up a worktree, especially when the source repository is the sibling directory whose name matches the parent without the "-worktrees" suffix.
 compatibility: Requires Git and Python 3.
 ---
 
 # Create Worktree
+
+Feature work happens in a worktree made with this skill, never in the main checkout.
 
 Use the bundled deterministic script instead of assembling Git commands manually.
 
