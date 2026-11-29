@@ -45,7 +45,7 @@ Code comments: apply the style patterns only. Never delete or judge a comment (`
 - Recap endings: "In summary...", "Overall, this ensures...".
 - Stacking ideas in threes, or bullets where a sentence would do.
 - Inflated vocabulary: "leverage", "robust", "seamless", "delve", "crucial".
-- Coined labels: short codes invented during the work (J2, PR0, O6, A3, PMB) that the reader never saw defined.
+- Coined labels: short codes invented during the work or taken from plan or spec files (J2, PR0, O6, A3, PMB) that the reader never saw defined. A message that asks the human to decide must read alone: define each label or term where the reader first meets it, never assume it from a file the reader has not just seen.
   - Before: "Option 1: short J2 now, long J2 in PR3."
   - After: "Option 1: the VS CPU sudden-death test plays one CPU turn now; the multi-round version arrives in PR3."
 - Long sentences in a single line: 300 words with 10 sentences in a single line.
@@ -56,6 +56,7 @@ Code comments: apply the style patterns only. Never delete or judge a comment (`
 - Lead with the conclusion in one sentence.
 - One idea per sentence. Write markdown notes and enumerations as nested bullets: one claim per bullet, children for detail.
 - Use numbers, facts, pros/cons and trade-offs.
+- When explaining a decision, say who is affected and what happens.
 
 ## Plain English (prefer, not enforced)
 

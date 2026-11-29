@@ -17,6 +17,7 @@ Rules for the comment audit requested by the `no-comments` skill. Read-only: nev
 - Any `//nolint` or `/* nolint */` in our own code, for any linter. `nolintlint` only forces a reason. Fix the finding or change the lint config.
 - Any `@ts-ignore`, `@ts-expect-error` or `eslint-disable` in our own code. Fix the finding or change the config.
 - Any trailing comment after code on the same line (`x := 1 // why`). Delete it, or move the rule into a name or a test. A `//go:` directive is not a comment.
+- Any comment that narrates flow, records history or logs a decision.
 - Any comment block longer than 2 lines, except a legal or license header or an Exception below.
 
 ## Non-obvious comments
