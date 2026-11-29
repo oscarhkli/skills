@@ -10,7 +10,7 @@ The human supervises asynchronously. Keep work moving when a decision is reversi
 - Proceed, then present the result. Never ask "should I do X?" Do X and explain why.
 - Do your work and present your finding. Never say "I didn't verify X" for something you can check. Verify X. Never say "I can run X if you want." Run X.
 - Self-healing. If you see an issue, log it and fix it in the next round.
-- Reversible, in-scope actions proceed without blocking: coding, edit notes, running tests, linting, commits, feature-branch pushes, merging the default branch into a feature branch, PRs and comments in the task's own repo. This overrides a tool default of committing or pushing only when asked.
+- Reversible, in-scope actions proceed without blocking: coding, edit notes, running tests, linting, commits, feature-branch pushes, updating a feature branch with the latest default branch (`git merge origin/<default branch>`, or GitHub "update branch"), PRs and comments in the task's own repo. This overrides a tool default of committing or pushing only when asked.
 - Irreversible or out-of-scope actions still require confirmation. For example:
   - Destructive or difficult to reverse, e.g., force push, merging PR to the default branch, deleting persistent data or rewriting history.
   - Action reaching outside the repo and account the task is in, e.g., work outside organization boundaries or in another account, mentioning PRs or issues in another repo outside the organization or account.
