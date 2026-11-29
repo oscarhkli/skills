@@ -1,6 +1,6 @@
 ---
 name: go-idiom
-description: Use when writing, reviewing or refactoring Go code or Go tests, for the style rules no linter enforces.
+description: Use when writing, reviewing or refactoring Go code or Go tests, for Go style rules not enforced by a linter.
 ---
 
 # Go Idiom
@@ -18,8 +18,11 @@ Always give advice in Go's idiomatic way.
 ## Testing
 
 - Prefer table-driven tests, unless foreseeable to have only 1-3 test cases.
+- Use `package foo` (internal) by default; `package foo_test` only to break import cycles.
 - Don't test trivial wrappers or getters, stdlib behaviour, call-sequence ("called once") assertions, or anything written only to raise coverage.
 - `got`/`want` naming, no assertion libraries, case-literal fields in the struct's declaration order, one behaviour per test.
+- Check errors with `errors.Is`/`errors.As`, never string matching.
+- Never `time.Sleep` to wait on a goroutine: use a channel signal for "started" and lock acquisition for "finished".
 - Expected values are literals, never computed with the code under test.
 - Refs: [Go Wiki — TestComments](https://go.dev/wiki/TestComments) · 100 Go Mistakes, Testing chapter (#82–#90).
 
