@@ -13,7 +13,7 @@
   - A smaller diff or a quicker fix is not a reason to pick a design.
 - When the first test needs a spec, write a stub spec first.
 - If a design question is open, read `prototype.md` and run it before choosing.
-- Write to the directory the human names, else `~/.agents/project-brain/<project>/`, where `<project>` is the name its `README.md` gives the project.
+- Write to the directory the human names, else `~/.agents/project-brain/<project>/`, in `plans/` for a backlog item, where `<project>` is the name its `README.md` gives the project.
 
 ## Structure
 
