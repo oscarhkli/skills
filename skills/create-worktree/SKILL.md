@@ -6,8 +6,6 @@ compatibility: Requires Git and Python 3.
 
 # Create Worktree
 
-Start new work in a new worktree, created from the default branch with this skill, instead of switching branches or editing in the main checkout.
-
 Use the bundled deterministic script instead of assembling Git commands manually.
 
 ## Inputs
