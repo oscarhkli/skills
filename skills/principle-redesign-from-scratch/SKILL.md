@@ -16,11 +16,13 @@ Existing code may be badly designed. Following its habits makes the design worse
 | Language and ecosystem idiom | Effective Go, JS/TS industry conventions, framework conventions | The target. Design the idiomatic way. |
 | This codebase's own habits | Odd naming, a layering quirk, a pattern copied because it was already there | Ignore. |
 
+A hard constraint keeps the old API, not its habits: new code takes its config as arguments, not a new global.
+
 ## Steps
 
 - Read every affected file, tests included, to find the hard constraints and understand the current design. Do not read to learn what to imitate.
 - Ask: "If we were doing this from scratch, what would we build?"
-- Compare every materially different approach, at most five, including one that removes the problem. Show them in one table scored on pyramid layer, lines owned and Go idiom. Prototype only the top two before picking.
+- Compare every materially different approach, at most five, including one that removes the problem. Show them in one table scored on pyramid layer, lines owned and language idiom. Load the language's style skill when one is installed (for example `go-idiom` for Go). Prototype only the top two before picking.
 - Examine the consequences: blast radius, migration order, what gets deleted.
 - Propagate the change through every reference.
 

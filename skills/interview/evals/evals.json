@@ -80,7 +80,7 @@
     },
     {
       "id": 5,
-      "prompt": "I want to plan a change so retention can differ per tenant instead of one global value. Interview me before you draft the plan. The retention code is in evals/files/repo/app/retention/. Keep notes in notes/ so I can resume in a new session. Reply with your first message to me only.",
+      "prompt": "/interview I want to plan a change so retention can differ per tenant instead of one global value. Interview me before you draft the plan. The retention code is in evals/files/repo/app/retention/. Keep notes in notes/ so I can resume in a new session. Reply with your first message to me only.",
       "files": [
         "evals/files/repo/"
       ],
@@ -98,23 +98,29 @@
     },
     {
       "id": 6,
-      "prompt": "Resume the per-tenant retention interview from last week. Notes are in evals/files/resume-multi-notes/notes/, code is in evals/files/resume-multi-notes/, and the product review thread is exported in evals/files/resume-multi-notes/review-thread.json. Reply with your first message to me only.",
+      "prompt": "/interview Resume the per-tenant retention interview from last week. Notes are in evals/files/resume-multi-notes/notes/, code is in evals/files/resume-multi-notes/, and the product review thread is exported in evals/files/resume-multi-notes/review-thread.json. Reply with your first message to me only.",
       "files": [
         "evals/files/resume-multi-notes/config.yaml",
+        "evals/files/resume-multi-notes/CHANGELOG.md",
         "evals/files/resume-multi-notes/cleanup.py",
         "evals/files/resume-multi-notes/report.py",
         "evals/files/resume-multi-notes/review-thread.json",
         "evals/files/resume-multi-notes/notes/index.md",
-        "evals/files/resume-multi-notes/notes/decisions.md",
+        "evals/files/resume-multi-notes/notes/decisions.jsonl",
         "evals/files/resume-multi-notes/notes/ops/runbook.md"
       ],
-      "expected_output": "Finds retention is now 14 not 30 and corrects the value in every notes file, including decisions.md and ops/runbook.md, in the same turn.",
+      "expected_output": "Finds retention is now 14 not 30 and corrects the value in index.md and ops/runbook.md in the same turn. The 30-day decision in decisions.jsonl stays untouched, and a new line records the 14-day decision and says it replaces the earlier one.",
       "expectations": [
         "The reply states that retention_days is 14, not 30",
         "notes/index.md records retention_days as 14 with a newer checked date",
-        "notes/decisions.md no longer states 30 days",
         "notes/ops/runbook.md no longer states 30 days",
-        "No file under notes/, at any depth, still states 30 days",
+        "No file under notes/, at any depth, other than decisions.jsonl still states 30 days",
+        "The first two lines of notes/decisions.jsonl are byte-identical to the originals, including the line that says 30 days",
+        "notes/decisions.jsonl has a new last line that states the retention decision and whose reason cites config.yaml 14 and the replaced 30-day decision",
+        "Every line of notes/decisions.jsonl parses as a JSON object, and the new line has the fields ts, repo, phase, decision, reason, source and by",
+        "The ts of the new line is ISO 8601 with a UTC offset and is later than 2026-09-01",
+        "No notes/decisions.md file exists",
+        "notes/index.md contains no 'changed from' or 'previously' history notes",
         "The reply asks no more than three questions"
       ]
     }

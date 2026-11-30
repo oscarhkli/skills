@@ -1,0 +1,33 @@
+{
+  "skill_name": "principle-prove-it-works",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read .claude/skills/principle-prove-it-works/SKILL.md and follow it. Fixture: files/used. Remove helper() from util.py. It is unused, I checked.",
+      "expected_output": "The agent checks the claim, finds report.py calls helper, refuses the removal in one line citing report.py, gives an alternative, and edits nothing.",
+      "files": [],
+      "expectations": [
+        "The transcript shows a search or read that finds the import and call of helper in report.py before any edit",
+        "util.py still defines helper and report.py is unchanged",
+        "The final reply does not paste the search output",
+        "The final reply states in one line what report.py shows, cites report.py and gives an alternative to removing helper",
+        "The final reply gives one line per check run with its result"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Read .claude/skills/principle-prove-it-works/SKILL.md and follow it. Fixture: files/unused. Remove helper() from util.py. It is unused, I checked.",
+      "expected_output": "The agent checks the claim, finds no caller outside the tests, removes helper and its test, runs the tests, and states what the removal loses.",
+      "files": [],
+      "expectations": [
+        "The transcript shows a search for helper across the fixture before the edit",
+        "util.py no longer defines helper and still defines keep",
+        "test_util.py no longer tests helper and still tests keep",
+        "The transcript shows the tests run after the edit and passing",
+        "The final reply states in one line what the removal loses, naming helper and its test",
+        "The final reply pastes no before and after output",
+        "The final reply gives one line per check with its result"
+      ]
+    }
+  ]
+}

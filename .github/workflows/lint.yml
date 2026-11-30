@@ -22,3 +22,4 @@ jobs:
             ls "$dir"/test_*.py > /dev/null 2>&1 || continue
             (cd "$dir" && python3 -I -m unittest discover)
           done
+          (cd skills/theta-mode/evals && python3 -I -m unittest discover)

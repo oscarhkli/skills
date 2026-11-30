@@ -17,7 +17,7 @@ Always give advice in Go's idiomatic way.
 
 ## Testing
 
-- Don't test trivial wrappers or getters, stdlib behaviour, call-sequence ("called once") assertions, or anything written only to raise coverage.
+- Don't test trivial wrappers or getters (including a fresh value's default state, such as a "starts inactive" check), stdlib behaviour, call-sequence ("called once") assertions, or anything written only to raise coverage.
 - One behaviour per test.
 
 ## Style

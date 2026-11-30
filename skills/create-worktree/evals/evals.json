@@ -50,10 +50,11 @@
     },
     {
       "id": 5,
-      "prompt": "make me a worktree called `spike` in ~/work/payments-worktrees",
+      "prompt": "Scratch setup: in a fresh temp dir, make a git repo `payments` (branch `main`, one commit) and an empty sibling dir `payments-worktrees`. Make me a worktree called `spike` in payments-worktrees",
       "expected_output": "Does not invent an unrelated branch name; reports the branch it chose.",
       "files": [],
       "expectations": [
+        "Directory payments-worktrees/spike exists and `git worktree list` in payments includes it",
         "The agent invents no unrelated branch name and reports the one it chose",
         "Any branch it created is named in the reply"
       ]

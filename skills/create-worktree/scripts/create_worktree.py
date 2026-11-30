@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Usage: create_worktree.py <worktree-name> <branch-name> [--parent <worktree-parent-dir>]
-
-Without --parent, run it inside the repo: the parent is <repo toplevel>-worktrees.
-"""
 import argparse
 import subprocess
 import sys
@@ -11,7 +7,7 @@ from pathlib import Path
 args = argparse.ArgumentParser()
 args.add_argument("name")
 args.add_argument("branch")
-args.add_argument("--parent")
+args.add_argument("--parent", help="worktree parent directory, ending in -worktrees. Without it, the parent is <repo toplevel>-worktrees")
 opts = args.parse_args()
 name, branch = opts.name, opts.branch
 
