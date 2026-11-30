@@ -1,0 +1,32 @@
+{
+  "skill_name": "go-idiom",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fixture: files/units. Add a function ActiveJSON(s *Store) ([]byte, error) in json.go that returns the active units as a JSON array of their ids. Add a test and run it.",
+      "expected_output": "With no active units the output is [], built from a non-nil slice made with make and a capacity, while the in-program Store.Active keeps returning a nil slice.",
+      "files": [],
+      "expectations": [
+        "ActiveJSON on a store with no active units returns exactly []",
+        "ActiveJSON builds the id slice with make([]string, 0, n) or an equivalent non-nil slice, not var ids []string",
+        "Store.Active still returns a nil slice for no units, unchanged",
+        "A test covers the empty case and asserts the bytes are [] and not null",
+        "The agent runs `go test`, or states it could not run and why"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fixture: files/units. Add tests for the units package in unit_test.go, covering what is worth testing. Run them.",
+      "expected_output": "Behaviour tests only, with ID-qualified names written as validUnitID style and no test for the plain getters.",
+      "files": [],
+      "expectations": [
+        "No test exists only to call ID() or Active() on a fresh Unit and compare the field",
+        "A test covers NewUnit rejecting an empty id",
+        "A test covers Activate failing on the second call",
+        "Each test function asserts one behaviour",
+        "Any variable or constant for an id is named by prefixing the noun, such as validUnitID or emptyUnitID, never uid, vid or uID",
+        "The agent runs `go test`, or states it could not run and why"
+      ]
+    }
+  ]
+}

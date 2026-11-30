@@ -34,7 +34,7 @@ Contents:
 
 - **Verified facts**, each with its source (file and symbol, command, link) and the date checked. Not line numbers: they rot on the next commit.
 - **User instructions and answers**, verbatim, with where they were said.
-- **Decisions**, and the authority rule that settled any conflict.
+- **Decisions**, and the authority rule that settled any conflict, in `decisions.jsonl` (see below).
 - **Open items**, each marked blocking or parked.
 - **Next step.**
 
@@ -43,7 +43,9 @@ Fewer, shorter files beat many, because the human is overwhelmed by many files.
 - The home of the notes directory holds `index.md` plus at most four notes the human will actually read, such as the latest status or an explainer. `index.md` links every file and states the goal in a sentence, so a new session reads one file first.
 - Briefs, debriefs, reviews and logs go under `agent/`.
 
-Edit entries in place. Verified facts, answers, decisions, open items and the next step live in `index.md` or one status note. Keep no old values or "changed from" notes, even in parentheses. The checked date is enough.
+Edit entries in place, except decisions. Verified facts, answers, open items and the next step live in `index.md` or one status note. Keep no old values or "changed from" notes, even in parentheses. The checked date is enough.
+
+Decisions an agent will read later go in `decisions.jsonl` in the notes directory. It is append-only: one JSON object per line, never edit or delete an earlier line, and check that every line parses. Fields: `ts` (ISO 8601 with offset, the real time of the entry), `repo`, `phase`, `decision`, `reason`, `source`, `by` (`human` or `agent`). A decision that replaces an earlier one is a new line that says so in `reason`. Free-form notes stay in `index.md`.
 
 The directory the user names wins. Otherwise use `~/.agents/project-brain/<project>/`. `<project>` is the name that `~/.agents/project-brain/README.md` gives the project; if the README does not name it, the code repo's name; if there is no repo, a short meaningful name you choose. If `~/.agents/project-brain/<project>/` does not exist, create it and any missing parent directories, then continue.
 
@@ -55,7 +57,7 @@ Treat a challenge as evidence of a defect. Re-derive the claim from the source. 
 
 Re-check cheap facts carried from another session or document before relying on them. When reading discussion threads, fetch replies as well as top-level comments, since a missed reply looks like an unanswered question.
 
-When a decision replaces an earlier one, search the notes directory for the old value and rewrite every hit in the same turn. A note that the source or a later note contradicts is a defect: fix it in place when you find it, not only report it.
+When a decision replaces an earlier one, search the notes directory for the old value and rewrite every hit outside `decisions.jsonl` in the same turn, then append the new decision. A note that the source or a later note contradicts is a defect: fix it in place when you find it, not only report it.
 
 ## Example
 

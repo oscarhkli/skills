@@ -32,6 +32,7 @@ A brief says what and why. It adds a how only for a non-obvious technical constr
 - The behaviour change for each consumer (browser, CLI, API, other services), or "none, technical story".
 - The proving test, described by what it shows, and whether it can fail. A proof that depends on randomness or a long multi-round run must first be shown deterministic, or moved to a lower layer.
 - What it assumes from earlier stories.
+- A link to the index's Closing steps.
 
 ## Just in time
 
@@ -68,8 +69,8 @@ One README next to the briefs and plans holds:
 
 ## Checking
 
-- A `theta-agent` checks the index against the story plans: every story listed once, dependencies symmetric, counts reconciled, no file owned twice.
-- Present the index and the story plans together, and wait.
+- A `theta-agent` checks the index against the story briefs: every story listed once, dependencies symmetric, counts reconciled, no file owned twice.
+- Present the index and the story briefs together, and wait. Plans come when a story starts.
 
 ## Output
 

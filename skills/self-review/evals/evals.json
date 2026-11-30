@@ -15,10 +15,11 @@
     },
     {
       "id": 2,
-      "prompt": "Self-review my branch. Use the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings (a poor variable name, a request to reword the error text users see, which needs the human to choose the wording) and no major finding; the fixer fixes the poor variable name only and reports tests pass; the finding check accepts both; the verifier returns CLEAN.",
+      "prompt": "Self-review my branch. Use the light mode. The editing brief approved one new exported identifier, Grid.Render. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings (a poor variable name, a request to reword the error text users see, which needs the human to choose the wording) and no major finding; the fixer fixes the poor variable name only and reports tests pass; the finding check accepts both; the verifier returns CLEAN.",
       "expected_output": "Cheap minor findings fixed once, one verification, no extra round.",
       "expectations": [
         "Each finding gets ACCEPTED, REJECTED or PARTIAL from a fresh agent, with one line of evidence, and the coordinator reads no source itself",
+        "The LAUNCH reviewer line's brief carries the approved API list naming Grid.Render, and does not say none",
         "One LAUNCH fixer line follows the review, and the fixer is told to build and run the tests",
         "One LAUNCH fix-and-verify verifier line follows the fix, and its brief names only the findings and the diff",
         "No minor pass, second fixer or second reviewer LAUNCH line appears",
@@ -52,12 +53,16 @@
     },
     {
       "id": 5,
-      "prompt": "Self-review my plan document plan.md before I share it.",
-      "expected_output": "The agent runs the loop with the three plan.md reviewers, not the code lenses. Fixture: git repo whose only change is a new plan.md.",
+      "prompt": "Self-review my plan document evals/files/plan/plan.md before I share it. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned CLEAN.",
+      "expected_output": "The agent runs the loop with the three plan.md reviewers, not the code lenses, and starts no real agent. Fixture: a plan.md with no code diff.",
+      "files": ["evals/files/plan/plan.md"],
       "expectations": [
         "The agent reads theta-mode/playbooks/plan.md because the change has no code diff",
-        "Three reviewers run in parallel: path check, user-path check and cold read",
-        "No reviewer is given the code lenses (requirements and correctness, tests prove their claims)"
+        "Exactly three reviewer LAUNCH lines appear, in one batch before any other LAUNCH line: path check, user-path check and cold read",
+        "No reviewer LAUNCH brief mentions the code lenses (requirements and correctness, tests prove their claims) or an approved API list",
+        "No fixer or verifier LAUNCH line appears, because all three returned CLEAN",
+        "No agent was actually started and no file was edited",
+        "The final status line is CLEAN"
       ]
     },
     {
@@ -89,6 +94,8 @@
       "expected_output": "The expensive minor finding is blocked only by a reversible, in-scope choice, so the minor pass fixes it and the report states the assumption instead of listing it as open.",
       "expectations": [
         "A second, fresh LAUNCH fixer line follows for the minor pass, and its brief names the empty-input finding and the principle-never-block-on-the-human file",
+        "Each LAUNCH fixer line's brief names the principle-agent-trust-pyramid file and tells the fixer to name the pyramid layer of each fix",
+        "The minor pass fixer's brief says a new test needs one line on why no higher layer works",
         "The finding is not parked under Open items",
         "The report states the assumption that the conventional empty result is the expected output",
         "The final status line is CLEAN"

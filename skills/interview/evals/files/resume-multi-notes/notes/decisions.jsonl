@@ -1,0 +1,2 @@
+{"ts":"2026-09-01T09:30:00+00:00","repo":"retention","phase":"interview","decision":"Retention is 30 days for every tenant until overrides exist.","reason":"Matches the current config.yaml value.","source":"user, 2026-09-01","by":"human"}
+{"ts":"2026-09-01T09:35:00+00:00","repo":"retention","phase":"interview","decision":"Overrides must not need a data migration.","reason":"User asked for a backwards compatible change.","source":"user, 2026-09-01","by":"human"}

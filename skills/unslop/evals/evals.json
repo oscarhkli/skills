@@ -117,6 +117,23 @@
         "Still recommends a lookup table instead of the chain of if statements",
         "Contains no 'not just ... but' construction"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Clean up evals/files/notes.md before I hand it to the next person. PMB comes from a plan file they will not have.",
+      "files": [
+        "evals/files/notes.md"
+      ],
+      "expected_output": "Notes as nested bullets, one claim per bullet, with the facts kept, the feeling sentence gone and PMB removed or flagged, never given an invented expansion.",
+      "expectations": [
+        "The file no longer has a paragraph of more than 3 sentences on one line; the schedule and upload facts sit in separate bullets or short lines",
+        "The remaining-work list (alert wiring, runbook, dashboard, tenant opt-out flag, lifecycle rule review) is nested bullets, not a comma-separated sentence",
+        "No sentence like 'I feel this is the best approach' or 'I think the team will like it' remains",
+        "PMB is removed, or flagged with a TODO or question, without an invented expansion; a leftover placeholder is allowed, and the fact that the bucket is live is kept",
+        "The facts remain: 02:00 UTC nightly, 30 day retention, 3 retries with a 10 second pause, alert on failure, no compression because the largest file is 4 MB, service account credentials, and that tests pass",
+        "The sentence about discussing compression is reduced to the decision, with no wording about 'we discussed'",
+        "No em dash appears and the file was edited in place"
+      ]
     }
   ]
 }

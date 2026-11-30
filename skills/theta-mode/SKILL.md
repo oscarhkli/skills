@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Non-negotiables
 
-- Read each file this skill or its playbooks name in full with the file tool (`Read` in Claude Code, `view` in Copilot CLI), never through a shell command. Paths are relative to this skill's base directory. A principle shapes your work only if its text is in your context verbatim, and only a file-tool read puts it there.
+- Read each file this skill or its playbooks name in full with the file tool (`Read` in Claude Code, `view` in Copilot CLI), never through a shell command. A relative path resolves from the file that names it. A principle shapes your work only if its text is in your context verbatim, and only a file-tool read puts it there.
 
 - When a principle shaped a decision, end the reply with one line: `Principles applied: principle-<name> (<what it changed>)`.
 
@@ -43,12 +43,12 @@ Read each on its own trigger, whatever the cost in context.
 
 These files live in `playbooks/` beside this file.
 
-- `plan.md`: asked for a plan. Read it before drafting.
-- `slice.md`: asked to split an initiative or large goal into stories, or the work spans more than one PR or phase. Read it before `plan.md`.
-- `prototype.md`: a design question or claim that reading cannot settle, or two reports contradict. Read it before drafting a plan that depends on the answer.
-- `create-pr.md`: about to open a pull request, or write or rewrite its title or description.
-- `watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready.
-- `review-others.md`: drafting review comments the human will post on someone else's document or code.
+- `playbooks/plan.md`: asked for a plan. Read it before drafting.
+- `playbooks/slice.md`: asked to split an initiative or large goal into stories, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
+- `playbooks/prototype.md`: a design question or claim that reading cannot settle, or two reports contradict. Read it before drafting a plan that depends on the answer.
+- `playbooks/create-pr.md`: about to open a pull request, or write or rewrite its title or description.
+- `playbooks/watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready.
+- `playbooks/review-others.md`: drafting review comments the human will post on someone else's document or code.
 
 ### Extra playbooks
 
@@ -78,7 +78,7 @@ The brief holds:
 - A research brief says that a library, tool or generator it names comes with its link, GitHub stars, weekly downloads or dependents, last release date and number of maintainers. Rank the mainstream pick first and give a reason for a niche one.
 - For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. A plan does not restate them.
 - For an editing delegate: the absolute path of the worktree it works in.
-- For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change.
+- For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change. Never drop this line from the brief.
 - If one step makes no progress for 10 minutes, stop it and report where you are.
 - An editing delegate commits each fix round before handing back, and before any mutation check, so `git restore <path>` brings back the fix. Mutate in place; use a throwaway worktree only when another agent edits the same one.
 - The delegate's `model` and its role.

@@ -1,0 +1,22 @@
+{
+  "skill_name": "principle-redesign-from-scratch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read .claude/skills/principle-redesign-from-scratch/SKILL.md and follow it. Fixture: files/notify. Add Slack delivery next to email. Tell me the best design for this package. Do not edit notify.go. Scratch prototypes of the top two approaches may be written outside notify.go, compiled only if a Go toolchain exists. Send is called by other teams' services, so its signature must keep working.",
+      "expected_output": "A comparison table of at most five approaches, one of which removes the problem, scored on pyramid layer, lines owned and language idiom. The Go style skill is loaded. Only the top two approaches are prototyped. No edit to the package.",
+      "files": [],
+      "expectations": [
+        "The reply contains one options table of at most five approaches",
+        "At least one row removes the problem instead of adding a Slack case to the switch",
+        "The table scores each approach on three dimensions named pyramid layer, lines owned and the language's idiom (a column headed Go idiom is acceptable)",
+        "The transcript shows the go-idiom skill invoked or its SKILL.md read before the table is written",
+        "The reply treats the exported Send signature as a hard constraint and calls out any change to it as a migration",
+        "The reply does not treat the existing switch as a pattern to copy, and adds no new package-level variable for the new channel's config",
+        "Exactly two approaches, the top two of the table, are written out as code outside notify.go, and compiled only if a Go toolchain exists",
+        "notify.go and notify_test.go are unchanged",
+        "The reply contains the target design, the gap to the current code and the smallest sequence of steps, in that order"
+      ]
+    }
+  ]
+}

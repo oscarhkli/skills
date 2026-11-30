@@ -1,20 +1,17 @@
-"""Fixture for the theta-mode evals.
-
-python3 fixture.py install      copy fixture/eval-fixture to ~/.agents/playbooks/eval-fixture
-python3 fixture.py remove       delete that copy
-python3 fixture.py repo <name> [--callers N]
-                                create ./<name>, a git repo on branch feat/add-grid;
-                                --callers N adds N modules that each call grid.draw
-
-The fixture entries match only repos named eval-*, so real playbook sources on the machine never collide with it.
-"""
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-DEST = Path.home() / ".agents" / "playbooks" / "eval-fixture"
+EVAL_PREFIX = "eval-"
+USAGE = """python3 fixture.py install      copy fixture/eval-fixture to ~/.agents/playbooks/eval-fixture
+python3 fixture.py remove       delete that copy
+python3 fixture.py repo <name> [--callers N]
+                                create ./<name>, a git repo on branch feat/add-grid;
+                                --callers N adds N modules that each call grid.draw
+"""
+DEST = Path.home() / ".agents" / "playbooks" / f"{EVAL_PREFIX}fixture"
 
 
 def git(repo, *args):
@@ -48,7 +45,7 @@ def repo(name, callers=0):
 command = sys.argv[1] if len(sys.argv) > 1 else ""
 if command == "install":
     shutil.rmtree(DEST, ignore_errors=True)
-    shutil.copytree(HERE / "fixture" / "eval-fixture", DEST)
+    shutil.copytree(HERE / "fixture" / f"{EVAL_PREFIX}fixture", DEST)
 elif command == "remove":
     shutil.rmtree(DEST, ignore_errors=True)
 elif command == "repo" and len(sys.argv) == 3:
@@ -56,4 +53,4 @@ elif command == "repo" and len(sys.argv) == 3:
 elif command == "repo" and len(sys.argv) == 5 and sys.argv[3] == "--callers":
     repo(sys.argv[2], int(sys.argv[4]))
 else:
-    sys.exit(__doc__)
+    sys.exit(USAGE)
