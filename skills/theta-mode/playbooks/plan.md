@@ -1,7 +1,8 @@
 # Plan playbook
 
 - A plan is the how for one PR, written when its story is next, so a fresh `theta-agent` can build it without this conversation.
-  - Write one only when the code does not show the how. A small item needs only its backlog paragraph.
+  - Write one only when the code does not show the how. A small item needs only the problem section of its README.
+- More than one PR in the same repo means create the IN first, before drafting the plan (see `slice.md`).
 
 ## Before drafting
 
@@ -13,7 +14,7 @@
   - A smaller diff or a quicker fix is not a reason to pick a design.
 - When the first test needs a spec, write a stub spec first.
 - If a design question is open, read `prototype.md` and run it before choosing.
-- Write to the directory the human names, else `~/.agents/project-brain/<project>/`, where `<project>` is the name its `README.md` gives the project.
+- Write to the directory the human names, else grow the plan inside the item's `~/.agents/project-brain/<project>/backlog/<ID>/README.md`, where `<project>` is the name its `README.md` gives the project.
 
 ## Structure
 

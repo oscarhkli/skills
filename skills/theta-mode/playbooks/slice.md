@@ -41,7 +41,7 @@ A brief says what and why. It adds a how only for a non-obvious technical constr
 
 ## Index (README)
 
-One README next to the briefs and plans holds:
+One README in the initiative's folder (`~/.agents/project-brain/<project>/backlog/<IN-ID>/`), next to the briefs and plans, holds:
 
 - The index opens with the merge-order tree (plain text or mermaid), then one line per story naming its backlog item by title in words, not only its ID.
 - Goal and why the work is split, at most 10 lines.
@@ -55,7 +55,7 @@ One README next to the briefs and plans holds:
 ## Dependencies and concurrency
 
 - Before presenting stories, list the backlog items and open PRs that touch the same files, and put the resulting order in the index.
-- A plan that closes more than one backlog item is an initiative with its own ID (`IN-NNN` in project-brain), made at the first draft.
+- A plan that closes more than one backlog item, or needs more than one PR in the same repo, is an initiative with its own ID (`IN-NNN` in project-brain). Create the IN first, before drafting the plan.
 - A story starts from the default branch plus the stories it depends on. Say which, by name.
 - Stories with no dependency between them run concurrently. Each agent builds its story in its own worktree and edits only the files the story owns.
 - When a dependency merges after a story has started, rebase and rerun the story's verification.
