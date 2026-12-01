@@ -44,7 +44,7 @@ Read each on its own trigger, whatever the cost in context.
 These files live in `playbooks/` beside this file.
 
 - `playbooks/plan.md`: asked for a plan. Read it before drafting.
-- `playbooks/slice.md`: asked to split an initiative or large goal into stories, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
+- `playbooks/slice.md`: asked to split an initiative or large goal into backlog items, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
 - `playbooks/prototype.md`: a design question or claim that reading cannot settle, or two reports contradict. Read it before drafting a plan that depends on the answer.
 - `playbooks/create-pr.md`: about to open a pull request, or write or rewrite its title or description.
 - `playbooks/watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready.
