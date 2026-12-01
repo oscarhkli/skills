@@ -55,7 +55,7 @@ Only what the decision needs, no fixed length:
 - The references found: file and symbol, or quoted doc text.
 - What was not tested.
 
-Each prototype writes a `PROTOTYPE.md` to `~/.agents/project-brain/<project>/drafts/`, not into its worktree. When the prototype serves a plan, it writes `PROTOTYPE-<topic>.md` into that item's folder instead (`~/.agents/project-brain/<project>/backlog/<ID>/`, or the directory the human named). `<project>` is the name that `~/.agents/project-brain/README.md` gives the project; if the README does not name it, the code repo's name; if there is no repo, a short meaningful name you choose. If the target directory does not exist, create it and any missing parent directories, then continue. Glob tools skip linked directories, so list that directory with `ls` or `view`. The file holds the same text the subagent reports in chat: each candidate's result with the path of its evidence, the recommendation, the references found and what was not tested.
+Each prototype writes a `PROTOTYPE.md` to the work item, where the project's `README.md` in project-brain says it lives, not into its worktree. With no item, it goes where that README says drafts live. If the README names none, it goes in the directory the human names. When the prototype serves a plan, it writes `PROTOTYPE-<topic>.md` beside that plan instead. `<project>` is the name that `~/.agents/project-brain/README.md` gives the project; if the README does not name it, the code repo's name; if there is no repo, a short meaningful name you choose. If `~/.agents/project-brain/<project>/` does not exist, create it and any missing parent directories, then continue. Glob tools skip linked directories, so list that directory with `ls` or `view`. The file holds the same text the subagent reports in chat: each candidate's result with the path of its evidence, the recommendation, the references found and what was not tested.
 
 If the decision is still open, say what is open and give the next options with your pick, per `../references/human-brief.md`.
 
@@ -63,6 +63,6 @@ If the decision is still open, say what is open and give the next options with y
 
 - The coordinator opens the evidence behind the result that drives the decision.
 - A conflict between two reports is settled by the cheapest experiment, not by reading.
-- Record the findings, worktree paths and each prototype file path in the item's README, or in `~/.agents/project-brain/<project>/drafts/` when there is no item.
+- Record the findings, worktree paths and each prototype file path with the work item, or where the project's README says drafts live when there is no item.
 - When the approach is adopted, put the prototype's conclusion in the PR's Tradeoffs section (see `create-pr.md`). When it is abandoned, keep it in those notes. The prototype file is a working file, not the archive.
 - Worktrees stay until the human says to remove them.

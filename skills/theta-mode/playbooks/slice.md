@@ -22,6 +22,7 @@ Pick by what the goal needs. Mix them across the stories of one initiative.
 - Reviewable means the reviewer's cognitive load, not line count. Files, layers and behaviour changes to hold in mind at once are signals, with no hard limit. A critical file, one that changes behaviour, weighs more than a mechanical one, and a long list of one kind of mechanical edit is fine. Do not split a change only because it touches many files when most edits are one mechanical kind (a rename, a signature that only propagates) that the compiler and the existing tests check. Keep it in one PR and list the files that carry the behaviour in the PR description. If a story's plan or implementation outgrows one reviewable change, re-slice it and look for two problems in it.
 - Once a story's plan lists its files, each file, finding or task belongs to exactly one story. Check by listing every owner and finding no gaps or overlaps. Two stories editing the same file is a dependency; record it.
 - Put shared prerequisites, such as a type, helper or test fixture several stories need, in their own first story.
+- Material several work items share, such as investigation notes or decisions, belongs to the bigger unit that spans them. Each item links to it instead of copying it.
 - Docs travel with the story that makes them false. There is no separate docs story.
 
 ## A story is a brief
@@ -41,7 +42,7 @@ A brief says what and why. It adds a how only for a non-obvious technical constr
 
 ## Index (README)
 
-One README in the initiative's folder (`~/.agents/project-brain/<project>/backlog/<IN-ID>/`), next to the briefs and plans, holds:
+One README next to the briefs and plans, holds:
 
 - The index opens with the merge-order tree (plain text or mermaid), then one line per story naming its backlog item by title in words, not only its ID.
 - Goal and why the work is split, at most 10 lines.
@@ -55,7 +56,7 @@ One README in the initiative's folder (`~/.agents/project-brain/<project>/backlo
 ## Dependencies and concurrency
 
 - Before presenting stories, list the backlog items and open PRs that touch the same files, and put the resulting order in the index.
-- A plan that closes more than one backlog item, or needs more than one PR in the same repo, is an initiative with its own ID (`IN-NNN` in project-brain). Create the IN first, before drafting the plan.
+- A plan that closes more than one backlog item, or needs more than one PR in the same repo, is an initiative with its own ID (`IN-NNN` in project-brain). Register it first, per the project's `README.md`, before drafting the plan.
 - A story starts from the default branch plus the stories it depends on. Say which, by name.
 - Stories with no dependency between them run concurrently. Each agent builds its story in its own worktree and edits only the files the story owns.
 - When a dependency merges after a story has started, rebase and rerun the story's verification.

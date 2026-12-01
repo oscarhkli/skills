@@ -76,7 +76,7 @@ The brief holds:
 - The evidence that proves the work is done, the paths it may write, and the actions it must not take.
 - A read-only delegate reads other refs with `git show <ref>:<path>`, never `git checkout` or `git switch`.
 - A research brief says that a library, tool or generator it names comes with its link, GitHub stars, weekly downloads or dependents, last release date and number of maintainers. Rank the mainstream pick first and give a reason for a niche one.
-- For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. The done step is `tools/backlog.sh done <ID>`, which moves the item's folder to `archive/`. A story's plan is recorded in the item's README. A plan does not restate them.
+- For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. Finishing a PR's item follows the project's `README.md` in project-brain. A plan does not restate them.
 - For an editing delegate: the absolute path of the worktree it works in.
 - For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change. Never drop this line from the brief.
 - If one step makes no progress for 10 minutes, stop it and report where you are.
