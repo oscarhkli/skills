@@ -12,7 +12,7 @@ Audit and remove with `scripts/cleanup.py`, not hand-assembled Git commands. Nev
 
 `python3 "<skill-directory>/scripts/cleanup.py" "<repo>"`
 
-When the human names one PR, branch or worktree, add `--only <name>`. Remove a `keep` row only when the human names it after seeing its reason.
+When the human names one PR, branch or worktree, add `--only <name>`. Remove a `keep` row only when the human names it after seeing its reason, and pass it to `--force-keep`, never `--remove`.
 
 ## 2. Open sessions
 
@@ -22,11 +22,11 @@ Ask which of the human's sessions are still open, unless they already said. Drop
 
 A target is clean when `changes` and `unpushed` are each `-` or 0. Remove clean targets without asking.
 
-For every other target, run `git -C <worktree> status --porcelain --untracked-files=all` and warn: list the uncommitted and untracked files and the count of unpushed commits that would be lost. Ask once for all of them, and remove one only after the human confirms. In a full scan, show the kept rows with reasons in the same reply.
+For every other target and every `keep` row the human named, run `git -C <worktree> status --porcelain --untracked-files=all`. A `keep` row can show `-` for `unpushed`, so count with `git -C <repo> rev-list --count <branch> --not --remotes`, or `git -C <worktree> rev-list --count HEAD --not --remotes` when `branch` is `-`. Then warn: list the uncommitted and untracked files and the count of unpushed commits that would be lost. Ask once for all of them, and remove one only after the human confirms. In a full scan, show the kept rows with reasons in the same reply.
 
 ## 4. Remove
 
-`python3 "<skill-directory>/scripts/cleanup.py" "<repo>" --remove <branch-or-worktree>...` with the clean targets and the confirmed names.
+`python3 "<skill-directory>/scripts/cleanup.py" "<repo>" --remove <branch-or-worktree>...` with the clean targets and the confirmed targets. Add `--force-keep <branch-or-worktree>...` for the confirmed `keep` rows, or use it alone.
 
 ## Response
 
