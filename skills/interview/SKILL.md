@@ -47,7 +47,7 @@ Edit entries in place, except decisions. Verified facts, answers, open items and
 
 Decisions an agent will read later go in `decisions.jsonl` in the notes directory. It is append-only: one JSON object per line, never edit or delete an earlier line, and check that every line parses. Fields: `ts` (ISO 8601 with offset, the real time of the entry), `repo`, `phase`, `decision`, `reason`, `source`, `by` (`human` or `agent`). A decision that replaces an earlier one is a new line that says so in `reason`. Free-form notes stay in `index.md`.
 
-The directory the user names wins. Otherwise use `~/.agents/project-brain/<project>/`. `<project>` is the name that `~/.agents/project-brain/README.md` gives the project; if the README does not name it, the code repo's name; if there is no repo, a short meaningful name you choose. If `~/.agents/project-brain/<project>/` does not exist, create it and any missing parent directories, then continue.
+The directory the user names wins. Otherwise use the work item's location, where the project's `README.md` in project-brain says it lives. With no item, use where that README says drafts live. If it names none, ask the human for a directory. `<project>` is the name that `~/.agents/project-brain/README.md` gives the project; if the README does not name it, the code repo's name; if there is no repo, a short meaningful name you choose. If `~/.agents/project-brain/<project>/` does not exist, create it and any missing parent directories, then continue.
 
 ## When the human pushes back
 

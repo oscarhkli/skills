@@ -1,0 +1,121 @@
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / "cleanup.py"
+FAKE_GH = HERE.parent / "evals" / "fake_gh.py"
+
+
+class CleanupTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        bin_dir = self.root / "bin"
+        bin_dir.mkdir()
+        shutil.copy(FAKE_GH, bin_dir / "gh")
+        (bin_dir / "gh").chmod(0o755)
+        self.env = dict(
+            os.environ,
+            PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+            HOME=str(self.root),
+            GIT_CONFIG_GLOBAL=os.devnull,
+            GIT_AUTHOR_NAME="t",
+            GIT_AUTHOR_EMAIL="t@example.com",
+            GIT_COMMITTER_NAME="t",
+            GIT_COMMITTER_EMAIL="t@example.com",
+        )
+        self.origin = self.root / "origin.git"
+        self.app = self.root / "app"
+        self.git(self.root, "init", "--bare", "-q", "-b", "main", str(self.origin))
+        self.git(self.root, "clone", "-q", str(self.origin), str(self.app))
+        self.git(self.app, "commit", "-q", "--allow-empty", "-m", "one")
+        self.git(self.app, "push", "-q", "origin", "HEAD:main")
+        merged = self.add_worktree("done")
+        self.add_worktree("open")
+        self.add_worktree("wip")
+        prs = {
+            "done": [self.pr(1, "MERGED", self.git(merged, "rev-parse", "HEAD"))],
+            "open": [self.pr(2, "OPEN", "0" * 40)],
+        }
+        (bin_dir / "prs.json").write_text(json.dumps(prs))
+
+    def git(self, cwd, *args):
+        result = subprocess.run(["git", "-C", str(cwd), *args], env=self.env, capture_output=True, text=True, check=True)
+        return result.stdout.strip()
+
+    def pr(self, number, state, head):
+        return {"number": number, "state": state, "url": f"https://example.com/{number}", "headRefOid": head}
+
+    def add_worktree(self, name):
+        path = self.root / "trees" / name
+        self.git(self.app, "worktree", "add", "-q", "-b", name, str(path))
+        self.git(path, "commit", "-q", "--allow-empty", "-m", name)
+        return path
+
+    def run_script(self, *args):
+        return subprocess.run(
+            [sys.executable, "-I", str(SCRIPT), str(self.app), *args],
+            cwd=self.root, env=self.env, capture_output=True, text=True,
+        )
+
+    def branches(self):
+        return set(self.git(self.app, "for-each-ref", "--format=%(refname:short)", "refs/heads").split())
+
+    def assert_untouched(self, result, message):
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertEqual(result.stderr.strip(), message)
+        self.assertEqual(result.stdout, "")
+        self.assertEqual(self.branches(), {"main", "done", "open", "wip"})
+        for name in ("done", "open", "wip"):
+            self.assertTrue((self.root / "trees" / name).is_dir(), name)
+
+    def test_remove_refuses_a_keep_row(self):
+        self.assert_untouched(self.run_script("--remove", "done", "wip"), "refused, not a target: wip")
+
+    def test_force_keep_removes_only_the_named_keep_row_and_its_dirty_work(self):
+        (self.root / "trees" / "wip" / "scratch").write_text("lost")
+        self.git(self.app, "push", "-q", "origin", "wip")
+        result = self.run_script("--force-keep", "wip")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = self.root / "trees" / "wip"
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                f"overriding keep (no PR): wip {path}",
+                f"+ git worktree remove --force {path}",
+                "+ git branch -D wip",
+                "+ git worktree prune",
+            ],
+        )
+        self.assertFalse(path.exists())
+        self.assertEqual(self.branches(), {"main", "done", "open"})
+        self.assertIn("refs/heads/wip", self.git(self.origin, "for-each-ref"))
+
+    def test_force_keep_combines_with_remove(self):
+        result = self.run_script("--remove", "done", "--force-keep", "#2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("overriding keep (open PR): open ", result.stdout)
+        self.assertEqual(self.branches(), {"main", "wip"})
+
+    def test_force_keep_refuses_a_target(self):
+        self.assert_untouched(self.run_script("--force-keep", "wip", "done"), "refused, not a keep row: done")
+
+    def test_default_branch_and_main_checkout_are_refused(self):
+        self.git(self.app, "switch", "-q", "-c", "side")
+        for name in ("main", "side", str(self.app)):
+            result = self.run_script("--force-keep", name)
+            self.assertEqual(result.stderr.strip(), f"refused, not a keep row: {name}")
+            self.assertEqual(result.returncode, 1)
+        self.assertEqual(self.branches(), {"main", "side", "done", "open", "wip"})
+        self.assertTrue(self.app.is_dir())
+
+
+if __name__ == "__main__":
+    unittest.main()

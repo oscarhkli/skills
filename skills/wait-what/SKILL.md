@@ -1,13 +1,11 @@
 ---
 name: wait-what
-description: Repair a confusing or wrong assistant reply after the user signals confusion. Use when the user types /wait-what, or says things like "wait, what?", "huh?", "what does that mean?", "I don't understand", "what do you mean", "why did you add that", "where did that term come from?", "that contradicts what you said earlier", "that's not what the doc says", or "this is off-topic". Re-checks the last reply against the session and any cited files, then sends a clearer, corrected reply. Use it even when the user doesn't name the skill but is clearly lost or disputing the reply.
+description: Repair a confusing or wrong assistant reply. Use when the user types /wait-what, or is lost or disputing your last reply without naming the skill, with words such as "wait, what?", "what do you mean", "I don't understand", "why did you add that", "where did that term come from?" or "that contradicts what you said earlier". Re-checks the reply against the session and any cited files, then sends a clearer, corrected one.
 ---
 
 # Wait, What
 
 The user is confused by your last reply. Treat that as evidence the reply has a defect, and find it before answering again. Apologies and defensive explanations only delay the answer.
-
-## Steps
 
 1. **Triage.** Re-read your last reply and the user's words. Decide which kind of problem it is. The user rarely says, so infer it.
    - **Factual defect**: the content may be wrong. Go to step 2.
@@ -19,21 +17,10 @@ The user is confused by your last reply. Treat that as evidence the reply has a 
      - **Jargon or ambiguity**: undefined acronyms, vague pronouns, two possible readings.
      - **Off-topic**: doesn't answer what was asked.
      - **Slop**: filler, recap, hedging.
-2. **Verify (factual only).** Check the claim against the earlier messages or re-open the cited source. Don't rely on memory. Decide which side is right. Report the correct fact plainly, for example "retry.md says 3 retries".
+2. **Verify (factual only).** Check the claim against the earlier messages or re-open the cited source. Don't rely on memory. Decide which side is right. Report the correct fact plainly, for example "retry.md says 3 retries". If you invented a term, say so and give the real name from the source.
 3. **Rewrite.** Send a corrected reply that keeps the same facts for a clarity defect and fixes them for a factual one. It:
    - starts with the answer and contains no apology, not even "sorry" or "my mistake";
    - uses terms the user already uses, or defines a new term in a few words;
-   - says each point once, in plain words, with no filler;
+   - says each point once, in plain words, following `../unslop/SKILL.md`;
    - drops anything off-topic.
 4. **If nothing is clearly wrong**, the reply was probably fine and the user wants more or different detail. Don't invent a flaw and don't pad. Ask one short question about which part was unclear, or give one brief clarification of the most likely confusing word.
-
-## De-slop
-
-If an `/unslop` skill is installed, apply it to the rewrite. Otherwise apply these rules: cut filler and recap, remove hedges that add no information, prefer short sentences, one idea per paragraph, and concrete words over abstract ones.
-
-## Example
-
-User: "wait what, what's a 'sync gate'?"\
-Earlier reply: "Add a sync gate before the deploy step."\
-Check: no "sync gate" exists in the project's pipeline config.\
-Corrected reply: "I made that term up. I meant a manual approval step before deploy. In `pipeline.yml` that is the `approval:` key."

@@ -21,7 +21,7 @@ A clean compile and a read-through of the diff prove nothing about behaviour. Ch
 
 ## Claims from outside
 
-A claim from the human or a document (story, spec, plan, note, README, skill) is a hypothesis.
+A claim from the human or a document (backlog item, spec, plan, note, README, skill) is a hypothesis.
 
 - Check it from source before building on it, and run the check before the work it justifies. Naming, scope and priority stay the human's call.
 - Holds: act, cite the source, and state what the change loses.

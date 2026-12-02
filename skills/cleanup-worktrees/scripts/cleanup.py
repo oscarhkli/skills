@@ -115,15 +115,24 @@ def matching(rows, name):
     return [fields for keys, fields in rows if keys & wanted]
 
 
-def remove(repo, rows, names):
+def select(rows, names, cls, label):
     chosen, refused = {}, []
     for name in names:
         hits = matching(rows, name)
-        if not hits or any(fields[0] != "target" for fields in hits):
+        if not hits or any(fields[0] != cls for fields in hits):
             refused.append(name)
         chosen.update({(fields[2], fields[3]): fields for fields in hits})
     if refused:
-        sys.exit(f"refused, not a target: {' '.join(refused)}")
+        sys.exit(f"refused, not {label}: {' '.join(refused)}")
+    return chosen
+
+
+def remove(repo, rows, names, keep_names):
+    targets = select(rows, names, "target", "a target")
+    forced = select(rows, keep_names, "keep", "a keep row")
+    for (branch, path), fields in forced.items():
+        print(f"overriding keep ({fields[1]}): {branch} {path}")
+    chosen = {**targets, **forced}
     commands = []
     for branch, path in chosen:
         commands += [["worktree", "remove", "--force", path]] if path != "-" and os.path.isdir(path) else []
@@ -139,10 +148,13 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--only", help="branch, worktree path or directory name, or PR number")
     group.add_argument("--remove", nargs="+", metavar="NAME", help="remove these targets")
+    parser.add_argument("--force-keep", nargs="+", metavar="NAME", help="remove these keep rows")
     args = parser.parse_args()
+    if args.only and args.force_keep:
+        parser.error("--force-keep cannot be used with --only")
     rows = audit(args.repo)
-    if args.remove:
-        return remove(args.repo, rows, args.remove)
+    if args.remove or args.force_keep:
+        return remove(args.repo, rows, args.remove or [], args.force_keep or [])
     fields = [f for _, f in rows]
     if args.only:
         fields = matching(rows, args.only)

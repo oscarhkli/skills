@@ -1,7 +1,8 @@
 # Plan playbook
 
-- A plan is the how for one PR, written when its story is next, so a fresh `theta-agent` can build it without this conversation.
-  - Write one only when the code does not show the how. A small item needs only its backlog paragraph.
+- A plan is the how for one PR, written when its backlog item is next, so a fresh `theta-agent` can build it without this conversation.
+  - Write one only when the code does not show the how. A small item needs only its problem paragraph.
+- Work that splits into independently shippable pieces is an initiative: register it first, per the project's `README.md` in project-brain, before drafting the plan (see `slice.md`).
 
 ## Before drafting
 
@@ -9,11 +10,11 @@
   - Pass the answers verbatim in the drafting brief.
   - Skip the interview only when the request already settles scope and constraints.
 - A plan is a design question. The coordinator reads `../../principle-redesign-from-scratch/SKILL.md` and `../../principle-agent-trust-pyramid/SKILL.md` and puts both paths in the drafting brief.
-  - Choose the design by root cause, language idiom and the highest trust layer first, then size the diff and the stories.
+  - Choose the design by root cause, language idiom and the highest trust layer first, then size the diff and the backlog items.
   - A smaller diff or a quicker fix is not a reason to pick a design.
 - When the first test needs a spec, write a stub spec first.
 - If a design question is open, read `prototype.md` and run it before choosing.
-- Write to the directory the human names, else `~/.agents/project-brain/<project>/`, where `<project>` is the name its `README.md` gives the project.
+- Write to the directory the human names, else keep the plan with its work item, where the project's `README.md` in project-brain says plans live.
 
 ## Structure
 

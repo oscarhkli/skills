@@ -44,7 +44,7 @@ Read each on its own trigger, whatever the cost in context.
 These files live in `playbooks/` beside this file.
 
 - `playbooks/plan.md`: asked for a plan. Read it before drafting.
-- `playbooks/slice.md`: asked to split an initiative or large goal into stories, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
+- `playbooks/slice.md`: asked to split an initiative or large goal into backlog items, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
 - `playbooks/prototype.md`: a design question or claim that reading cannot settle, or two reports contradict. Read it before drafting a plan that depends on the answer.
 - `playbooks/create-pr.md`: about to open a pull request, or write or rewrite its title or description.
 - `playbooks/watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready.
@@ -76,7 +76,7 @@ The brief holds:
 - The evidence that proves the work is done, the paths it may write, and the actions it must not take.
 - A read-only delegate reads other refs with `git show <ref>:<path>`, never `git checkout` or `git switch`.
 - A research brief says that a library, tool or generator it names comes with its link, GitHub stars, weekly downloads or dependents, last release date and number of maintainers. Rank the mainstream pick first and give a reason for a niche one.
-- For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. A plan does not restate them.
+- For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. Finishing a PR's item follows the project's `README.md` in project-brain. A plan does not restate them.
 - For an editing delegate: the absolute path of the worktree it works in.
 - For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change. Never drop this line from the brief.
 - If one step makes no progress for 10 minutes, stop it and report where you are.
