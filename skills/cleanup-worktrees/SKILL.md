@@ -6,18 +6,13 @@ compatibility: Requires Git, an authenticated GitHub CLI (gh), and Python 3.9 or
 
 # Cleanup Worktrees
 
-`scripts/cleanup.py` (relative to this file) runs every Git and `gh` command. Remote branches are never touched. `<repo>` is the main checkout, the first path `git worktree list` prints. Run nothing from inside a worktree you might remove.
-
-## Modes
-
-- **Targeted:** the human names one PR, branch or worktree. Pass it with `--only`.
-- **Full scan:** any other request. Audit everything.
+Audit and remove with `scripts/cleanup.py`, not hand-assembled Git commands. Never touch remote branches. `<repo>` is the main checkout, the first path `git worktree list` prints. Run nothing from inside a worktree you might remove.
 
 ## 1. Audit
 
-`python3 "<skill-directory>/scripts/cleanup.py" "<repo>" [--only <name>]` prints one TSV row per worktree and local branch, skipping the default branch and the main checkout: `class`, `reason`, `branch`, `worktree`, `pr_state`, `pr_url`, `changes` (uncommitted and untracked files), `unpushed` (`proto-*` rows only). `-` means none. `--only` matches a branch, worktree path, directory name or PR number (`22` or `#22`), and fails when nothing matches.
+`python3 "<skill-directory>/scripts/cleanup.py" "<repo>"`
 
-`target` means a merged PR whose head is the local head, or a `proto-*` worktree. Everything else is `keep` with its reason: no PR, open PR, closed without merge, commits after merge, or `linked: <name>` when a skill in `~/.agents/skills` or `~/.claude/skills` points into the worktree. Remove a `keep` row only when the human names it after seeing its reason.
+When the human names one PR, branch or worktree, add `--only <name>`. Remove a `keep` row only when the human names it after seeing its reason.
 
 ## 2. Open sessions
 
@@ -31,8 +26,8 @@ For every other target, run `git -C <worktree> status --porcelain --untracked-fi
 
 ## 4. Remove
 
-`python3 "<skill-directory>/scripts/cleanup.py" "<repo>" --remove <branch-or-worktree>...` with the clean targets and the confirmed names. It re-runs the audit, refuses anything that is not a target, then removes each worktree with `--force`, deletes the local branch with `branch -D`, and runs `git worktree prune`.
+`python3 "<skill-directory>/scripts/cleanup.py" "<repo>" --remove <branch-or-worktree>...` with the clean targets and the confirmed names.
 
 ## Response
 
-Report what was removed, everything kept with its reason, and any failed command with its error.
+Report what was removed and everything kept with its reason.
