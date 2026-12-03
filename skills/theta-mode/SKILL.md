@@ -68,6 +68,7 @@ The coordinator talks to the human, writes briefs, reviews and decides. Only the
 - Pass every delegate a `model` for its role (`research`, `plan`, `review`, `code`, `test` or `text`) from `models.<role>` in `~/.agents/project-brain/settings.yaml`. If the file or the role's entry is missing, say so once per session, omit `model` (the delegate runs on your model) and carry on. Omit it too when the tool has no such model or no model parameter. `self-review` is the `review` role and picks its own models from its mode.
 - When the human says "if small, do X" (or any size condition), measure first: `git diff --stat` on a draft, or have the delegate report sizes per item before editing. An item over `playbooks/slice.md`'s reviewable rule becomes its own item, not part of the open PR.
 - Write any message that asks the human to decide as `references/human-brief.md` says.
+- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking. Keep anything with uncommitted or unpushed work and report it.
 - Never use a delegate to run theta-mode itself. If the tool cannot spawn a subagent, do the work yourself.
 
 The brief holds:

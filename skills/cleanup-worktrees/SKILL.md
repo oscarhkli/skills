@@ -16,7 +16,7 @@ When the human names one PR, branch or worktree, add `--only <name>`. Remove a `
 
 ## 2. Open sessions
 
-Ask which of the human's sessions are still open, unless they already said. Drop any target an open session uses, and name the session as the reason.
+Ask which of the human's sessions are still open, unless they already said. Drop any target an open session uses, and name the session as the reason. Skip the question for a worktree this session created.
 
 ## 3. Confirm
 
