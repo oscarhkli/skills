@@ -1,0 +1,11 @@
+stages:
+  - build
+  - test
+  - deploy
+
+deploy:
+  stage: deploy
+  approval:
+    required: true
+    approvers: [release-owners]
+  script: ./deploy.sh

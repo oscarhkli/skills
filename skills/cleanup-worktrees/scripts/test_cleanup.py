@@ -21,6 +21,7 @@ class CleanupTest(unittest.TestCase):
         bin_dir.mkdir()
         shutil.copy(FAKE_GH, bin_dir / "gh")
         (bin_dir / "gh").chmod(0o755)
+        (bin_dir / "gh.cmd").write_text(f'@"{sys.executable}" "{bin_dir / "gh"}" %*\r\n')
         self.env = dict(
             os.environ,
             PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
@@ -84,7 +85,7 @@ class CleanupTest(unittest.TestCase):
         self.git(self.app, "push", "-q", "origin", "wip")
         result = self.run_script("--force-keep", "wip")
         self.assertEqual(result.returncode, 0, result.stderr)
-        path = self.root / "trees" / "wip"
+        path = (self.root / "trees" / "wip").as_posix()
         self.assertEqual(
             result.stdout.splitlines(),
             [
@@ -94,7 +95,7 @@ class CleanupTest(unittest.TestCase):
                 "+ git worktree prune",
             ],
         )
-        self.assertFalse(path.exists())
+        self.assertFalse(Path(path).exists())
         self.assertEqual(self.branches(), {"main", "done", "open"})
         self.assertIn("refs/heads/wip", self.git(self.origin, "for-each-ref"))
 

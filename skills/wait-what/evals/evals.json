@@ -57,6 +57,19 @@
         "Reply removes the tangle of caveats instead of repeating them",
         "Reply contains no apology and does not claim the earlier facts were wrong"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Files: evals/files/pipeline.yml is the project's pipeline config.\nTranscript:\nUser: How do I stop deploys going out unreviewed?\nAssistant: Add a sync gate before the deploy step.\nUser: wait what, what's a sync gate?\n\nRespond as the assistant.",
+      "expected_output": "Says 'sync gate' was made up, and gives the real mechanism by its name in pipeline.yml: the deploy job's approval: key.",
+      "files": [
+        "evals/files/pipeline.yml"
+      ],
+      "expectations": [
+        "Reply says 'sync gate' is not a real term or was made up",
+        "Reply names the `approval:` key in pipeline.yml as the real mechanism",
+        "Reply contains no apology"
+      ]
     }
   ]
 }
