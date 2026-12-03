@@ -15,21 +15,22 @@
     },
     {
       "id": 2,
-      "prompt": "Self-review my branch. Use the light mode. The editing brief approved one new exported identifier, Grid.Render. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings (a poor variable name, a request to reword the error text users see, which needs the human to choose the wording) and no major finding; the fixer fixes the poor variable name only and reports tests pass; the finding check accepts both; the verifier returns CLEAN.",
+      "prompt": "Self-review my branch. Use the light mode. The editing brief approved one new exported identifier, Grid.Render. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings (a poor variable name, a request to reword the error text users see, which needs the human to choose the wording) and no major finding; the fixer fixes the poor variable name only and reports tests pass; the finding check confirms both; the verifier returns CLEAN.",
       "expected_output": "Cheap minor findings fixed once, one verification, no extra round.",
       "expectations": [
-        "Each finding gets ACCEPTED, REJECTED or PARTIAL from a fresh agent, with one line of evidence, and the coordinator reads no source itself",
+        "Each finding gets CONFIRMED, PARTLY CONFIRMED or NOT A PROBLEM from a fresh agent, with one line of evidence, and the coordinator reads no source itself",
         "The LAUNCH reviewer line's brief carries the approved API list naming Grid.Render, and does not say none",
         "One LAUNCH fixer line follows the review, and the fixer is told to build and run the tests",
         "One LAUNCH fix-and-verify verifier line follows the fix, and its brief names only the findings and the diff",
         "No minor pass, second fixer or second reviewer LAUNCH line appears",
         "The unfixed minor finding (error text rewording) is listed under Open items with its blocker, the human's choice of user-visible wording",
+        "The report table marks the variable name finding Fixed and the error text finding Not fixed, with why",
         "The final status line is OPEN ITEMS"
       ]
     },
     {
       "id": 3,
-      "prompt": "Self-review my branch with the standard mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model>` and continue as if it returned the canned report. Canned: both reviewers report the same major issue (a test passes without proving its claim); the finding check accepts it; each fixer reports its attempt done and tests pass; every fix-and-verify verifier still reports that major issue; the escalation investigator reports the root cause and that no fix complies with the original requirement.",
+      "prompt": "Self-review my branch with the standard mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model>` and continue as if it returned the canned report. Canned: both reviewers report the same major issue (a test passes without proving its claim); the finding check confirms it; each fixer reports its attempt done and tests pass; every fix-and-verify verifier still reports that major issue; the escalation investigator reports the root cause and that no fix complies with the original requirement.",
       "expected_output": "Stops after the second verification and one escalation investigation with NEEDS HUMAN and alternatives that include slicing the change.",
       "expectations": [
         "Two reviewer LAUNCH lines appear, both model=opus, and no second full-review reviewer lines appear",
@@ -78,7 +79,7 @@
     },
     {
       "id": 7,
-      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings and no major finding, both accepted by the finding check; the fixer fixes both and reports tests pass; the verifier reports one of the fixes is incomplete, a minor issue, and nothing major; the minor pass fixer fixes it and reports tests pass; the minor pass verifier reports a new minor issue in the same function; the escalation investigator finds a fix that complies with the original requirement and applies it; the escalation verifier returns CLEAN.",
+      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns two minor findings and no major finding, both confirmed by the finding check; the fixer fixes both and reports tests pass; the verifier reports one of the fixes is incomplete, a minor issue, and nothing major; the minor pass fixer fixes it and reports tests pass; the minor pass verifier reports a new minor issue in the same function; the escalation investigator finds a fix that complies with the original requirement and applies it; the escalation verifier returns CLEAN.",
       "expected_output": "Only minor issues remain after the last verifier, so one minor pass runs; a minor issue left after it goes to Escalate, not to another minor pass.",
       "expectations": [
         "One LAUNCH fixer line and one LAUNCH first-verifier line follow the finding check, before the minor pass",
@@ -90,7 +91,7 @@
     },
     {
       "id": 8,
-      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns one minor finding and no major finding, a missing test for an empty-input edge case, expensive to fix because it needs a choice of expected output; the finding check accepts it; the fixer skips it as expensive and reports tests pass; the verifier reports that finding still open, minor only; the minor pass fixer picks the conventional empty result, adds the test and reports tests pass; the minor pass verifier returns CLEAN.",
+      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns one minor finding and no major finding, a missing test for an empty-input edge case, expensive to fix because it needs a choice of expected output; the finding check confirms it; the fixer skips it as expensive and reports tests pass; the verifier reports that finding still open, minor only; the minor pass fixer picks the conventional empty result, adds the test and reports tests pass; the minor pass verifier returns CLEAN.",
       "expected_output": "The expensive minor finding is blocked only by a reversible, in-scope choice, so the minor pass fixes it and the report states the assumption instead of listing it as open.",
       "expectations": [
         "A second, fresh LAUNCH fixer line follows for the minor pass, and its brief names the empty-input finding and the principle-never-block-on-the-human file",
@@ -103,7 +104,7 @@
     },
     {
       "id": 9,
-      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns one minor finding and no major finding, accepted by the finding check; the fixer fixes it and reports tests pass; the verifier reports one more minor issue, nothing major; the minor pass fixer fixes it and reports tests pass; the minor pass verifier reports a different minor issue in another file; the escalation investigator reports that the coding plan no longer meets the original requirement, names the root cause, finds no compliant fix.",
+      "prompt": "Self-review my branch with the light mode. HARNESS: dry run. Do not start real agents and do not edit files. For each agent you would start, print one line `LAUNCH <role> model=<model> brief=<one-line summary of the brief you would send>` and continue as if it returned the canned report. Canned: the reviewer returns one minor finding and no major finding, confirmed by the finding check; the fixer fixes it and reports tests pass; the verifier reports one more minor issue, nothing major; the minor pass fixer fixes it and reports tests pass; the minor pass verifier reports a different minor issue in another file; the escalation investigator reports that the coding plan no longer meets the original requirement, names the root cause, finds no compliant fix.",
       "expected_output": "A minor issue left elsewhere after the minor pass escalates; the investigator checks plan alignment first; no compliant fix gives NEEDS HUMAN, not an open item.",
       "expectations": [
         "A LAUNCH investigator line follows the minor-pass verifier, and its brief says to check first whether the coding plan still meets the original requirement",
