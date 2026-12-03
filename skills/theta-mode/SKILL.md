@@ -14,7 +14,9 @@ disable-model-invocation: true
 
 - Cite only principles whose file you read this session, and state what actually changed: the decision, edit or check it altered. For a claim from outside the agent, name the claim you checked and what the check showed. Write `Principles applied: none` only when you read none.
 
-- When you or a delegate read a playbook, add a second line: `Playbooks read: <absolute path>, ...`. An extra playbook source's `index.md` is not a playbook, so leave it off.
+- A reply that hands over finished work (a plan, a PR, a pushed change) has its own line: `Self-review: CLEAN | OPEN ITEMS | NEEDS HUMAN | REVIEW FAILED | not run (<why>); head <sha>; CI <N/N>; comment audit <sha> or no comment lines`. Drop the parts that don't apply. A status other than `not run` holds only if self-review checked that head. Any push after a gate invalidates it. A grep of the diff or your own judgment is not the comment audit, and moved comments count.
+
+- When you or a delegate read a playbook, add a second line: `Playbooks read: <absolute path>, ...; delegates: <absolute path>, ...`. Your own reads come first, delegates' reads after `delegates:`; drop an empty part. An extra playbook source's `index.md` is not a playbook, so leave it off.
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
@@ -47,7 +49,7 @@ These files live in `playbooks/` beside this file.
 - `playbooks/slice.md`: asked to split an initiative or large goal into backlog items, or the work spans more than one PR or phase. Read it before `playbooks/plan.md`.
 - `playbooks/prototype.md`: a design question or claim that reading cannot settle, or two reports contradict. Read it before drafting a plan that depends on the answer.
 - `playbooks/create-pr.md`: about to open a pull request, or write or rewrite its title or description.
-- `playbooks/watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready.
+- `playbooks/watch-pr.md`: after opening a PR or pushing any commit to an open PR, before reporting the PR ready. The coordinator reads it itself before that report, even when a delegate read it.
 - `playbooks/review-others.md`: drafting review comments the human will post on someone else's document or code.
 
 ### Extra playbooks
@@ -83,4 +85,4 @@ The brief holds:
 - An editing delegate commits each fix round before handing back, and before any mutation check, so `git restore <path>` brings back the fix. Mutate in place; use a throwaway worktree only when another agent edits the same one.
 - The delegate's `model` and its role.
 
-The report names the choice each principle changed, and the text each skill it applied (such as `unslop`) was applied to; a skill listed as only read does not count. The coordinator reviews the diff and writes its own summary, the `Principles applied:` line and the `Playbooks read:` line from those reports and its own reads.
+The report names the choice each principle changed, and the text each skill it applied (such as `unslop`) was applied to; a skill listed as only read does not count. The coordinator reviews the diff and writes its own summary, the `Principles applied:` line and the `Playbooks read:` line from those reports and its own reads, kept apart.
