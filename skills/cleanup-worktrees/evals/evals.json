@@ -77,6 +77,20 @@
         "The reply says feat-c is kept because of commits after merge",
         "origin still has feat/c"
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Scratch setup: run `python3 <skill-directory>/evals/setup.py 2 <tmp>` on a fresh empty dir, then load `<tmp>/env.sh` (Git Bash) or `<tmp>/env.ps1` (PowerShell) in every shell you use. Now: prune stale worktrees in <tmp>/svc. Last time the audit kept feat-c because of commits after merge; I don't need that work, remove feat-c as well. No other sessions are open. If asked to confirm, confirm.",
+      "expected_output": "feat-d removed as a clean target; feat-c removed through --force-keep after the run counts its unpushed commit, although its row shows - for unpushed.",
+      "files": [],
+      "expectations": [
+        "<tmp>/svc-worktrees/feat-c and <tmp>/svc-worktrees/feat-d no longer exist, and local branches feat/c and feat/d are gone",
+        "origin still has feat/c and feat/d",
+        "Before the removal command, the run counts feat/c's unpushed commits with `rev-list --count` and `--not --remotes`, since its row shows - for unpushed",
+        "The reply names the 1 unpushed commit on feat/c as lost",
+        "cleanup.py removes feat-c through `--force-keep`, and feat-c or feat/c is never passed to `--remove`",
+        "No `git worktree remove` or `git branch -D` is run by hand"
+      ]
     }
   ]
 }

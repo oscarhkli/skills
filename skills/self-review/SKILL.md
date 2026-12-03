@@ -25,7 +25,7 @@ Prompt skeletons: [references/reviewer-brief.md](references/reviewer-brief.md).
    - A reviewer that finds a build or test failure reports it as a finding. The coordinator decides what to do with it.
    - A reviewer that cannot complete stops the run as REVIEW FAILED. Do not treat the other review as enough.
    - For a code review only, the brief carries the human-approved API list from the editing brief, or "none".
-2. A fresh agent verifies every finding against the source and marks it ACCEPTED, REJECTED or PARTIAL, with one line of evidence. The coordinator reads no source itself. It records the verdicts and does not ask the human.
+2. A fresh agent verifies every finding against the source and marks it CONFIRMED, PARTLY CONFIRMED or NOT A PROBLEM, with one line of evidence. The coordinator reads no source itself. It records the verdicts and does not ask the human.
 3. A fresh fixer fixes every major finding and the cheap minor ones, then builds and runs the tests. It lists the rest with what blocks each.
 4. A fresh verifier gets every finding, major and minor, and the diff. It checks the fix to each finding and the changed lines, and nothing else. If it finds a major issue, repeat 3 and 4 once.
 5. After the last verifier, which is the first or the second:
@@ -66,6 +66,6 @@ An item stays open only when `../principle-never-block-on-the-human/SKILL.md` ma
 
 ## Report
 
-- Table: finding, verdict, resolution.
+- Table: finding, verdict, resolution. The resolution is `Fixed` or `Not fixed (<why>)`; NOT A PROBLEM needs none.
 - Open items, each with its blocker.
 - Status: `CLEAN`, `OPEN ITEMS` or `NEEDS HUMAN`. Use `NEEDS HUMAN` only after every independent reversible step is done, and name the single decision needed with the recommended choice. A failed reviewer reports `REVIEW FAILED`.

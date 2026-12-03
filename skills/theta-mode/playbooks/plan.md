@@ -33,7 +33,7 @@
 - Verification: how the problem is shown solved, with the exact commands and expected output. It also holds what counts as success.
   - Can a test prove it at each layer of the testing pyramid (unit, handler or API, CLI, browser; a layer that fits none of them, such as scene tests with mocks, goes with the nearest one)? A layer left out says why.
   - Each path a user can take to the changed code (retry, reload, repeat, error) gets a check at the layer the user acts on (browser for web).
-- Open items: only decisions `../../principle-never-block-on-the-human/SKILL.md` leaves to the human, each naming the task it blocks. Omit the section when there are none.
+- Open items: only decisions `../../principle-never-block-on-the-human/SKILL.md` leaves to the human, and unresolved self-review results (`OPEN ITEMS`, `NEEDS HUMAN`, `REVIEW FAILED`), written here before presenting, each naming the task it blocks. Omit the section when there are none.
 
 ## Writing
 
@@ -45,7 +45,7 @@
 
 - Review the draft with the loop in `../../self-review/SKILL.md`, with three reviewers instead of its two lenses. All three always run, in parallel, even when the delegate ran its own path check or the human said not to ask questions.
   - Path check: checks every path, symbol, count and command against the code. It runs each count, status and command and does not read it off the plan.
-  - User-path check: lists every path a user can take to the changed code and the testing pyramid layer whose test proves it. Each uncovered path becomes a test in Verification or an accepted risk with a reason.
+  - User-path check: lists every path a user can take to the changed code and the testing pyramid layer whose test proves it. Each uncovered path becomes a test in Verification, or is left untested on purpose, with a reason.
   - Cold read: reads the plan with only the plan and the repo. It reports every step it could not act on and every line it did not need as delete candidates, and every term it had to guess.
 - Before presenting, the delegate commits the plan, pushes the feature branch and opens its PR (`create-pr.md`). The plan's own PR is not code, so approval does not gate it.
-- The reply body is exactly the plan path, the PR link only when a PR was opened, and the Goal, copied word for word from the delegate's report, and nothing else: no commit info, no notes about missing files, no list of checks, no question and no line about waiting. Do not start building until the human approves.
+- The reply body is exactly the plan path, the PR link only when a PR was opened, the Goal, copied word for word from the delegate's report, and theta-mode's `Self-review:` line, and nothing else: no other commit info, no notes about missing files, no list of checks, no question and no line about waiting. Do not start building until the human approves.
