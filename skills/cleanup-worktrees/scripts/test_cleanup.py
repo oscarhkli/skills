@@ -187,6 +187,24 @@ class CleanupTest(unittest.TestCase):
         self.assertTrue(done.is_dir())
         self.assertFalse(twin.exists())
 
+    def test_a_failed_branch_delete_does_not_stop_later_deletes_or_the_prune(self):
+        done = self.root / "trees" / "done"
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        subprocess.run(["git", "-C", str(twin), "rebase", "--exec", "false", "HEAD~1"], env=self.env, capture_output=True)
+        self.git(self.app, "branch", "later", "done")
+        prs = self.root / "bin" / "prs.json"
+        data = json.loads(prs.read_text())
+        data["later"] = [self.pr(3, "MERGED", self.git(done, "rev-parse", "HEAD"))]
+        prs.write_text(json.dumps(data))
+        result = self.run_script("--remove", "done", "later")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("failed to delete branch done: ", result.stderr)
+        self.assertIn("+ git worktree prune", result.stdout.splitlines())
+        self.assertEqual(self.branches(), {"main", "done", "open", "wip"})
+        self.assertFalse(done.exists())
+        self.assertTrue(twin.is_dir())
+
     def test_force_keep_covers_a_dirty_target_also_passed_to_remove(self):
         (self.root / "trees" / "done" / "scratch").write_text("lost")
         result = self.run_script("--remove", "done", "--force-keep", "done")
