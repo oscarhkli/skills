@@ -13,7 +13,6 @@ The README of an initiative, filled with an invented example.
 
 - Goal: let a user download a report as CSV or PDF. Only a printable HTML page exists.
 - Split so that each format ships and is reviewed on its own.
-- Kickoff: `/theta-mode plan for TD-NNN, a member of IN-001: read its brief and the IN-001 index in project-brain.`
 
 ## Merge order
 
