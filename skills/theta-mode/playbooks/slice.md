@@ -1,6 +1,6 @@
 # Slice playbook
 
-Turns an initiative (a large goal) into backlog items before any implementation plan exists. An initiative is work that splits into independently shippable pieces, each worth its own row. A backlog item in an initiative starts as a brief. Its plan comes later, in `plan.md`'s shape.
+Turns an initiative (a large goal) into backlog items before any implementation plan exists. An initiative is work that splits into independently shippable pieces. A backlog item in an initiative starts as a brief. Its plan comes later, in `plan.md`'s shape.
 
 ## Choose the strategy
 
@@ -27,7 +27,8 @@ Pick by what the goal needs. Mix them across the backlog items of one initiative
 
 ## Agree the slice first
 
-- Before writing any brief, show the human in chat the merge order as a mermaid flowchart and, per backlog item, the behaviour changes it delivers. Write briefs after the human agrees.
+- The slice is your own output, shown before any delegate is spawned to write briefs. Draft it from the request, using a read-only delegate first if you need facts from the code. Then send a chat message with the merge order as a mermaid flowchart, a reason on each arrow, and, per backlog item, the behaviour changes it delivers. Then brief the delegate with that slice.
+- Do this even when the human pre-approved the slice or is unavailable. Pre-approval only means you do not wait for a reply after showing it.
 - A backlog item that lists several independent behaviour changes is a split candidate.
 
 ## A backlog item in an initiative starts as a brief
