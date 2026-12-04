@@ -80,6 +80,17 @@ class CleanupTest(unittest.TestCase):
     def test_remove_refuses_a_keep_row(self):
         self.assert_untouched(self.run_script("--remove", "done", "wip"), "refused, not a target: wip")
 
+    def test_remove_refuses_a_target_with_work_to_lose_until_force_keep(self):
+        (self.root / "trees" / "done" / "scratch").write_text("lost")
+        self.assert_untouched(
+            self.run_script("--remove", "done"),
+            "refused, uncommitted or unpushed work: done; pass to --force-keep once the human confirms",
+        )
+        result = self.run_script("--force-keep", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertFalse((self.root / "trees" / "done").exists())
+
     def test_force_keep_removes_only_the_named_keep_row_and_its_dirty_work(self):
         (self.root / "trees" / "wip" / "scratch").write_text("lost")
         self.git(self.app, "push", "-q", "origin", "wip")

@@ -115,11 +115,15 @@ def matching(rows, name):
     return [fields for keys, fields in rows if keys & wanted]
 
 
-def select(rows, names, cls, label):
+def at_risk(fields):
+    return any(count not in ("-", "0", "missing") for count in fields[6:8])
+
+
+def select(rows, names, accepts, label):
     chosen, refused = {}, []
     for name in names:
         hits = matching(rows, name)
-        if not hits or any(fields[0] != cls for fields in hits):
+        if not hits or not all(accepts(fields) for fields in hits):
             refused.append(name)
         chosen.update({(fields[2], fields[3]): fields for fields in hits})
     if refused:
@@ -128,8 +132,11 @@ def select(rows, names, cls, label):
 
 
 def remove(repo, rows, names, keep_names):
-    targets = select(rows, names, "target", "a target")
-    forced = select(rows, keep_names, "keep", "a keep row")
+    targets = select(rows, names, lambda fields: fields[0] == "target", "a target")
+    forced = select(rows, keep_names, lambda fields: fields[0] == "keep" or at_risk(fields), "a keep row")
+    risky = [fields[2] if fields[2] != "-" else fields[3] for key, fields in targets.items() if at_risk(fields) and key not in forced]
+    if risky:
+        sys.exit(f"refused, uncommitted or unpushed work: {' '.join(risky)}; pass to --force-keep once the human confirms")
     for (branch, path), fields in forced.items():
         print(f"overriding keep ({fields[1]}): {branch} {path}")
     chosen = {**targets, **forced}
