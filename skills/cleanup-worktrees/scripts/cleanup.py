@@ -149,7 +149,7 @@ def remove(repo, rows, names, keep_names):
         print(f"overriding keep ({fields[1]}): {branch} {path}")
     commands = []
     for branch, path in chosen:
-        commands += [["worktree", "remove", "--force", path]] if path != "-" and (branch == "-" or os.path.isdir(path)) else []
+        commands += [["worktree", "remove", "--force", path]] if path != "-" else []
         commands += [["branch", "-D", branch]] if branch != "-" else []
     def run(args):
         print("+ git " + " ".join(args), flush=True)

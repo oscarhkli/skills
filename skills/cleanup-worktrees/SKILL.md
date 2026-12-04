@@ -20,9 +20,9 @@ Ask which of the human's sessions are still open, unless they already said. Drop
 
 ## 3. Confirm
 
-A target is clean when `changes` and `unpushed` are each `-` or 0. Remove clean targets without asking.
+A target is clean when `changes` and `unpushed` are each `-`, 0 or `missing` (the directory is already deleted). Remove clean targets without asking.
 
-For every other target and every `keep` row the human named, run `git -C <worktree> status --porcelain --untracked-files=all`. A `keep` row can show `-` for `unpushed`, so count with `git -C <repo> rev-list --count <branch> --not --remotes`, or `git -C <worktree> rev-list --count HEAD --not --remotes` when `branch` is `-`. Then warn: list the uncommitted and untracked files and the count of unpushed commits that would be lost. Ask once for all of them, and remove one only after the human confirms. In a full scan, show the kept rows with reasons in the same reply.
+For every other target and every `keep` row the human named, run `git -C <worktree> status --porcelain --untracked-files=all`. When `changes` is `missing`, skip it: there are no files to list. A `keep` row can show `-` for `unpushed`, so count with `git -C <repo> rev-list --count <branch> --not --remotes`, or `git -C <worktree> rev-list --count HEAD --not --remotes` when `branch` is `-`. When `branch` is `-` and `changes` is `missing`, run `git -C <repo> rev-list --count <HEAD> --not --remotes`, with `<HEAD>` from that path's entry in `git -C <repo> worktree list --porcelain`. Then warn: list the uncommitted and untracked files and the count of unpushed commits that would be lost. Ask once for all of them, and remove one only after the human confirms. In a full scan, show the kept rows with reasons in the same reply.
 
 ## 4. Remove
 

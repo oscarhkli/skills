@@ -104,12 +104,21 @@ class CleanupTest(unittest.TestCase):
         shutil.rmtree(path)
         entry = f"worktree {path.as_posix()}\n"
         self.assert_refused(self.run_script("--remove", "proto-d"), self.risk_message(path.as_posix()))
+        shutil.rmtree(self.root / "trees" / "done")
         result = self.run_script("--remove", "done")
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("trees/done", self.git(self.app, "worktree", "list", "--porcelain"))
         self.assertIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
         result = self.run_script("--force-keep", "proto-d")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
+
+    def test_remove_clears_a_target_whose_directory_is_gone(self):
+        shutil.rmtree(self.root / "trees" / "done")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertNotIn("trees/done", self.git(self.app, "worktree", "list", "--porcelain"))
 
     def test_remove_refuses_a_target_whose_status_fails(self):
         path = self.root / "trees" / "done"
