@@ -10,13 +10,11 @@ disable-model-invocation: true
 
 - Read each file this skill or its playbooks name in full with the file tool (`Read` in Claude Code, `view` in Copilot CLI), never through a shell command. A relative path resolves from the file that names it. A principle shapes your work only if its text is in your context verbatim, and only a file-tool read puts it there.
 
-- When a principle shaped a decision, end the reply with one line: `Principles applied: principle-<name> (<what it changed>)`.
-
-- Cite only principles whose file you read this session, and state what actually changed: the decision, edit or check it altered. For a claim from outside the agent, name the claim you checked and what the check showed. Write `Principles applied: none` only when you read none.
+- When a principle shaped a decision, end the reply with one line: `Principles applied: principle-<name> (<the decision, edit or check it changed>)`. Cite only principles whose file you read this session. For a claim from outside the agent, name the claim you checked and what the check showed. Write `Principles applied: none` only when you read none.
 
 - A coordinator reply that hands over finished work (a plan, a PR, a change, pushed or not) has its own line: `Self-review: CLEAN | OPEN ITEMS | NEEDS HUMAN | REVIEW FAILED | not run (<why>); head <sha>; CI <N/N>; comment audit <sha> or no comment lines`. Drop the parts that don't apply. A status other than `not run` holds only if the head's content is what the reviewers or the last verifier checked, even if committed afterwards unchanged. CI is the run for that head. A push after self-review, CI or the comment audit invalidates that part; `not run (<why>)` then names the earlier status and sha, if any. Delegate reports and later status replies, such as after a merge, omit the line. A grep of the diff or your own judgment is not the comment audit, and moved comments count.
 
-- When you or a delegate read a playbook, add a second line: `Playbooks read: <absolute path>, ...; delegates: <absolute path>, ...`. Your own reads come first, delegates' reads after `delegates:`; drop an empty part. An extra playbook source's `index.md` is not a playbook, so leave it off.
+- When you or a delegate read a playbook, add a second line: `Playbooks read: <absolute path>, ...; delegates: <absolute path>, ...`. Your own reads come first, delegates' reads after `delegates:`; drop an empty part. Leave off an extra playbook source's `index.md`.
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
@@ -68,6 +66,7 @@ The coordinator talks to the human, writes briefs, reviews and decides. Only the
 - Pass every delegate a `model` for its role (`research`, `plan`, `review`, `code`, `test` or `text`) from `models.<role>` in `~/.agents/project-brain/settings.yaml`. If the file or the role's entry is missing, say so once per session, omit `model` (the delegate runs on your model) and carry on. Omit it too when the tool has no such model or no model parameter. `self-review` is the `review` role and picks its own models from its mode.
 - When the human says "if small, do X" (or any size condition), measure first: `git diff --stat` on a draft, or have the delegate report sizes per item before editing. An item over `playbooks/slice.md`'s reviewable rule becomes its own item, not part of the open PR.
 - Write any message that asks the human to decide as `references/human-brief.md` says.
+- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking.
 - Never use a delegate to run theta-mode itself. If the tool cannot spawn a subagent, do the work yourself.
 
 The brief holds:

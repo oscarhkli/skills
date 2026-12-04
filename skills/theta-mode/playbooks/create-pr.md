@@ -17,5 +17,4 @@ Use it when about to open or rewrite a pull request description. The text is for
 - Open the PR ready for review, never as a draft unless the human says so. Never merge it.
 - After later commits or findings, rewrite Scope and Verification so the description matches the final diff.
 - End the description with the PR attribution line the session instructs.
-- Never include a `Claude-Session:` link.
 - After opening the PR, follow `watch-pr.md`.

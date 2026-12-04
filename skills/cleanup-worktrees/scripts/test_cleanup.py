@@ -77,8 +77,160 @@ class CleanupTest(unittest.TestCase):
         for name in ("done", "open", "wip"):
             self.assertTrue((self.root / "trees" / name).is_dir(), name)
 
+    def assert_refused(self, result, message):
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertEqual(result.stderr.strip(), message)
+        self.assertEqual(result.stdout, "")
+
+    def risk_message(self, name):
+        return f"refused, uncommitted or unpushed work: {name}; pass to --force-keep once the human confirms"
+
+    def test_remove_refuses_a_proto_branch_with_unpushed_commits(self):
+        path = self.add_worktree("proto-x")
+        self.assert_refused(self.run_script("--remove", "proto-x"), self.risk_message("proto-x"))
+        self.assertTrue(path.is_dir())
+
+    def test_remove_refuses_a_detached_proto_with_unpushed_commits(self):
+        path = self.root / "trees" / "proto-d"
+        self.git(self.app, "worktree", "add", "-q", "--detach", str(path))
+        self.git(path, "commit", "-q", "--allow-empty", "-m", "detached")
+        self.assert_refused(self.run_script("--remove", "proto-d"), self.risk_message(path.as_posix()))
+        self.assertTrue(path.is_dir())
+
+    def test_detached_proto_with_a_deleted_directory_keeps_its_unpushed_commits(self):
+        path = self.root / "trees" / "proto-d"
+        self.git(self.app, "worktree", "add", "-q", "--detach", str(path))
+        self.git(path, "commit", "-q", "--allow-empty", "-m", "detached")
+        shutil.rmtree(path)
+        entry = f"worktree {path.as_posix()}\n"
+        self.assert_refused(self.run_script("--remove", "proto-d"), self.risk_message(path.as_posix()))
+        shutil.rmtree(self.root / "trees" / "done")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("trees/done", self.git(self.app, "worktree", "list", "--porcelain"))
+        self.assertIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
+        result = self.run_script("--force-keep", "proto-d")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
+
+    def test_remove_clears_a_target_whose_directory_is_gone(self):
+        shutil.rmtree(self.root / "trees" / "done")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertNotIn("trees/done", self.git(self.app, "worktree", "list", "--porcelain"))
+
+    def test_remove_refuses_a_target_whose_status_fails(self):
+        path = self.root / "trees" / "done"
+        (path / self.git(path, "rev-parse", "--git-path", "index")).write_text("corrupt")
+        self.assert_refused(self.run_script("--remove", "done"), self.risk_message("done"))
+        self.assertTrue(path.is_dir())
+
+    def test_audit_says_missing_only_when_the_directory_is_gone(self):
+        shutil.rmtree(self.root / "trees" / "done")
+        result = self.run_script("--only", "done")
+        self.assertEqual(result.stdout.splitlines()[1].split("\t")[6], "missing", result.stderr)
+
+    def ignore(self, *patterns):
+        (self.app / ".git" / "info" / "exclude").write_text("\n".join(patterns))
+
+    def test_ignored_env_files_are_work_to_lose(self):
+        self.ignore(".env", ".env.*")
+        done = self.root / "trees" / "done"
+        for name in (".env", ".env.local", "sub dir/.env"):
+            with self.subTest(name):
+                secret = done / name
+                secret.parent.mkdir(exist_ok=True)
+                secret.write_text("TOKEN=1")
+                audit = self.run_script("--only", "done")
+                self.assertEqual(audit.stdout.splitlines()[1].split("\t")[6], "1", audit.stderr)
+                self.assert_untouched(self.run_script("--remove", "done"), self.risk_message("done"))
+                secret.unlink()
+        (done / ".env").write_text("TOKEN=1")
+        result = self.run_script("--force-keep", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(done.exists())
+
+    def test_other_ignored_files_do_not_block_removal(self):
+        self.ignore("coverage.txt", "node_modules/")
+        done = self.root / "trees" / "done"
+        (done / "coverage.txt").write_text("ok")
+        (done / "node_modules" / "pkg").mkdir(parents=True)
+        (done / "node_modules" / "pkg" / ".env").write_text("sample")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(done.exists())
+
+    def test_remove_clears_a_branch_checked_out_in_two_worktrees(self):
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertFalse((self.root / "trees" / "done").exists())
+        self.assertFalse(twin.exists())
+
+    def test_remove_keeps_a_branch_still_checked_out_in_an_unselected_worktree(self):
+        done = self.root / "trees" / "done"
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        self.git(self.app, "branch", "later", "done")
+        prs = self.root / "bin" / "prs.json"
+        data = json.loads(prs.read_text())
+        data["later"] = [self.pr(3, "MERGED", self.git(done, "rev-parse", "HEAD"))]
+        prs.write_text(json.dumps(data))
+        result = self.run_script("--remove", "twin", "later")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"keeping branch done, checked out in {done.as_posix()}", result.stdout.splitlines())
+        self.assertIn("+ git worktree prune", result.stdout.splitlines())
+        self.assertEqual(self.branches(), {"main", "done", "open", "wip"})
+        self.assertTrue(done.is_dir())
+        self.assertFalse(twin.exists())
+
+    def test_a_failed_branch_delete_does_not_stop_later_deletes_or_the_prune(self):
+        done = self.root / "trees" / "done"
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        subprocess.run(["git", "-C", str(twin), "rebase", "--exec", "false", "HEAD~1"], env=self.env, capture_output=True)
+        self.git(self.app, "branch", "later", "done")
+        prs = self.root / "bin" / "prs.json"
+        data = json.loads(prs.read_text())
+        data["later"] = [self.pr(3, "MERGED", self.git(done, "rev-parse", "HEAD"))]
+        prs.write_text(json.dumps(data))
+        result = self.run_script("--remove", "done", "later")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("failed to delete branch done: ", result.stderr)
+        self.assertIn("+ git worktree prune", result.stdout.splitlines())
+        self.assertEqual(self.branches(), {"main", "done", "open", "wip"})
+        self.assertFalse(done.exists())
+        self.assertTrue(twin.is_dir())
+
+    def test_force_keep_covers_a_dirty_target_also_passed_to_remove(self):
+        (self.root / "trees" / "done" / "scratch").write_text("lost")
+        result = self.run_script("--remove", "done", "--force-keep", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+
+    def test_locked_worktree_is_refused_before_anything_is_removed(self):
+        self.git(self.app, "worktree", "lock", str(self.root / "trees" / "wip"))
+        self.assert_untouched(
+            self.run_script("--remove", "done", "--force-keep", "wip"),
+            "refused, locked worktree: wip; unlock it first",
+        )
+
     def test_remove_refuses_a_keep_row(self):
         self.assert_untouched(self.run_script("--remove", "done", "wip"), "refused, not a target: wip")
+
+    def test_remove_refuses_a_target_with_work_to_lose_until_force_keep(self):
+        (self.root / "trees" / "done" / "scratch").write_text("lost")
+        self.assert_untouched(
+            self.run_script("--remove", "done"),
+            "refused, uncommitted or unpushed work: done; pass to --force-keep once the human confirms",
+        )
+        result = self.run_script("--force-keep", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertFalse((self.root / "trees" / "done").exists())
 
     def test_force_keep_removes_only_the_named_keep_row_and_its_dirty_work(self):
         (self.root / "trees" / "wip" / "scratch").write_text("lost")

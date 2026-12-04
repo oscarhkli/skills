@@ -23,7 +23,8 @@ def worktrees(repo):
     entries = []
     for block in git(repo, "worktree", "list", "--porcelain").stdout.strip().split("\n\n"):
         fields = dict(line.split(" ", 1) if " " in line else (line, "") for line in block.splitlines())
-        entries.append((fields["worktree"], fields.get("branch", "-").replace("refs/heads/", "", 1)))
+        branch = fields.get("branch", "-").replace("refs/heads/", "", 1)
+        entries.append((fields["worktree"], branch, "locked" in fields, fields.get("HEAD", "-")))
     return entries
 
 
@@ -47,6 +48,13 @@ def skill_links():
         if skills.is_dir():
             links += [(entry.name, os.path.normcase(os.path.realpath(entry))) for entry in skills.iterdir()]
     return links
+
+
+def lost_on_removal(line):
+    if not line.startswith("!! "):
+        return True
+    name = os.path.basename(line[3:].strip('"'))
+    return name == ".env" or name.startswith(".env.")
 
 
 def classify(repo, repo_slug, branch):
@@ -74,21 +82,23 @@ def classify(repo, repo_slug, branch):
     return "keep", "no PR", None
 
 
-def row(repo, repo_slug, links, branch, path):
+def row(repo, repo_slug, links, branch, path, head):
     cls, reason, pr = classify(repo, repo_slug, branch)
     keys = {branch} - {"-"}
     changes = unpushed = "-"
     if pr:
         keys |= {str(pr["number"]), f"#{pr['number']}"}
     if path != "-":
-        status = git(path, "status", "--porcelain", "--untracked-files=all", check=False)
-        changes = str(len(status.stdout.splitlines())) if status.returncode == 0 else "missing"
+        changes = "missing"
+        if os.path.isdir(path):
+            status = git(path, "status", "--porcelain", "--untracked-files=all", "--ignored=matching", check=False)
+            changes = str(sum(map(lost_on_removal, status.stdout.splitlines()))) if status.returncode == 0 else "unreadable"
         name = Path(path).name
         keys |= {name, os.path.normcase(os.path.abspath(path))}
         if name.startswith("proto-"):
             cls, reason = "target", f"proto ({reason})"
-            if branch != "-":
-                unpushed = git(repo, "rev-list", "--count", f"refs/heads/{branch}", "--not", "--remotes").stdout.strip()
+            tip = f"refs/heads/{branch}" if branch != "-" else head
+            unpushed = git(repo, "rev-list", "--count", tip, "--not", "--remotes").stdout.strip()
         real = os.path.normcase(os.path.realpath(path))
         link = next((n for n, target in links if target == real or target.startswith(real + os.sep)), None)
         if link:
@@ -102,12 +112,12 @@ def audit(repo):
     entries = worktrees(repo)
     skip = {default_branch(repo), entries[0][1]} - {"-"}
     repo_slug, links = slug(repo), skill_links()
-    items = [(branch, path) for path, branch in entries[1:] if branch not in skip]
-    attached = {branch for _, branch in entries}
+    items = [(branch, path, head) for path, branch, _, head in entries[1:] if branch not in skip]
+    attached = {branch for _, branch, _, _ in entries}
     for branch in git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads").stdout.split():
         if branch not in skip and branch not in attached:
-            items.append((branch, "-"))
-    return [row(repo, repo_slug, links, branch, path) for branch, path in items]
+            items.append((branch, "-", "-"))
+    return [row(repo, repo_slug, links, *item) for item in items]
 
 
 def matching(rows, name):
@@ -115,11 +125,15 @@ def matching(rows, name):
     return [fields for keys, fields in rows if keys & wanted]
 
 
-def select(rows, names, cls, label):
+def at_risk(fields):
+    return any(count not in ("-", "0", "missing") for count in fields[6:8])
+
+
+def select(rows, names, accepts, label):
     chosen, refused = {}, []
     for name in names:
         hits = matching(rows, name)
-        if not hits or any(fields[0] != cls for fields in hits):
+        if not hits or not all(accepts(fields) for fields in hits):
             refused.append(name)
         chosen.update({(fields[2], fields[3]): fields for fields in hits})
     if refused:
@@ -128,18 +142,38 @@ def select(rows, names, cls, label):
 
 
 def remove(repo, rows, names, keep_names):
-    targets = select(rows, names, "target", "a target")
-    forced = select(rows, keep_names, "keep", "a keep row")
+    targets = select(rows, names, lambda fields: fields[0] == "target", "a target")
+    forced = select(rows, keep_names, lambda fields: fields[0] == "keep" or at_risk(fields), "a keep row")
+    risky = [fields[2] if fields[2] != "-" else fields[3] for key, fields in targets.items() if at_risk(fields) and key not in forced]
+    if risky:
+        sys.exit(f"refused, uncommitted or unpushed work: {' '.join(risky)}; pass to --force-keep once the human confirms")
+    chosen = {**targets, **forced}
+    locked_paths = {path for path, _, locked, _ in worktrees(repo) if locked}
+    locked = [branch if branch != "-" else path for branch, path in chosen if path in locked_paths]
+    if locked:
+        sys.exit(f"refused, locked worktree: {' '.join(locked)}; unlock it first")
     for (branch, path), fields in forced.items():
         print(f"overriding keep ({fields[1]}): {branch} {path}")
-    chosen = {**targets, **forced}
-    commands = []
-    for branch, path in chosen:
-        commands += [["worktree", "remove", "--force", path]] if path != "-" and os.path.isdir(path) else []
-        commands += [["branch", "-D", branch]] if branch != "-" else []
-    for args in commands + [["worktree", "prune"]]:
+    def run(args, check=True):
         print("+ git " + " ".join(args), flush=True)
-        git(repo, *args)
+        return git(repo, *args, check=check)
+
+    for _, path in chosen:
+        if path != "-":
+            run(["worktree", "remove", "--force", path])
+    failed = []
+    checked_out = {branch: path for path, branch, _, _ in worktrees(repo)}
+    for branch in dict.fromkeys(b for b, _ in chosen if b != "-"):
+        if branch in checked_out:
+            print(f"keeping branch {branch}, checked out in {checked_out[branch]}", flush=True)
+        else:
+            result = run(["branch", "-D", branch], check=False)
+            if result.returncode != 0:
+                failed.append(f"failed to delete branch {branch}: {result.stderr.strip()}")
+    if not any(branch == "-" and not os.path.isdir(path) for path, branch, _, _ in worktrees(repo)):
+        run(["worktree", "prune"])
+    if failed:
+        sys.exit("\n".join(failed))
 
 
 def main():
