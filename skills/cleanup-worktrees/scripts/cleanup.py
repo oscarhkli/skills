@@ -154,14 +154,19 @@ def remove(repo, rows, names, keep_names):
         sys.exit(f"refused, locked worktree: {' '.join(locked)}; unlock it first")
     for (branch, path), fields in forced.items():
         print(f"overriding keep ({fields[1]}): {branch} {path}")
-    commands = [["worktree", "remove", "--force", path] for _, path in chosen if path != "-"]
-    commands += [["branch", "-D", branch] for branch in dict.fromkeys(b for b, _ in chosen) if branch != "-"]
     def run(args):
         print("+ git " + " ".join(args), flush=True)
         git(repo, *args)
 
-    for args in commands:
-        run(args)
+    for _, path in chosen:
+        if path != "-":
+            run(["worktree", "remove", "--force", path])
+    checked_out = {branch: path for path, branch, _, _ in worktrees(repo)}
+    for branch in dict.fromkeys(b for b, _ in chosen if b != "-"):
+        if branch in checked_out:
+            print(f"keeping branch {branch}, checked out in {checked_out[branch]}", flush=True)
+        else:
+            run(["branch", "-D", branch])
     if not any(branch == "-" and not os.path.isdir(path) for path, branch, _, _ in worktrees(repo)):
         run(["worktree", "prune"])
 

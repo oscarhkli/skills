@@ -170,6 +170,23 @@ class CleanupTest(unittest.TestCase):
         self.assertFalse((self.root / "trees" / "done").exists())
         self.assertFalse(twin.exists())
 
+    def test_remove_keeps_a_branch_still_checked_out_in_an_unselected_worktree(self):
+        done = self.root / "trees" / "done"
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        self.git(self.app, "branch", "later", "done")
+        prs = self.root / "bin" / "prs.json"
+        data = json.loads(prs.read_text())
+        data["later"] = [self.pr(3, "MERGED", self.git(done, "rev-parse", "HEAD"))]
+        prs.write_text(json.dumps(data))
+        result = self.run_script("--remove", "twin", "later")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"keeping branch done, checked out in {done.as_posix()}", result.stdout.splitlines())
+        self.assertIn("+ git worktree prune", result.stdout.splitlines())
+        self.assertEqual(self.branches(), {"main", "done", "open", "wip"})
+        self.assertTrue(done.is_dir())
+        self.assertFalse(twin.exists())
+
     def test_force_keep_covers_a_dirty_target_also_passed_to_remove(self):
         (self.root / "trees" / "done" / "scratch").write_text("lost")
         result = self.run_script("--remove", "done", "--force-keep", "done")
