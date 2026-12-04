@@ -27,7 +27,7 @@ Pick by what the goal needs. Mix them across the backlog items of one initiative
 
 ## Agree the slice first
 
-- The slice is your own output, shown before any delegate is spawned to write briefs. Draft it from the request, using a read-only delegate first if you need facts from the code. Then send a chat message with the merge order as a mermaid flowchart, a reason on each arrow, and, per backlog item, the behaviour changes it delivers. Then brief the delegate with that slice.
+- The slice is your own output, shown before any delegate is spawned to write briefs. Draft it from the request, using a read-only delegate first if you need facts from the code. Then send a chat message with the merge order as a mermaid flowchart, a reason on each arrow, and, per backlog item, the behaviour changes it delivers. Without pre-approval, wait for the human's reply. Then brief the delegate with that slice.
 - Do this even when the human pre-approved the slice or is unavailable. Pre-approval only means you do not wait for a reply after showing it.
 - A backlog item that lists several independent behaviour changes is a split candidate.
 
