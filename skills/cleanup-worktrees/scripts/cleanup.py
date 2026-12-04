@@ -50,6 +50,13 @@ def skill_links():
     return links
 
 
+def lost_on_removal(line):
+    if not line.startswith("!! "):
+        return True
+    name = os.path.basename(line[3:].strip('"'))
+    return name == ".env" or name.startswith(".env.")
+
+
 def classify(repo, repo_slug, branch):
     if branch == "-":
         return "keep", "no PR", None
@@ -84,8 +91,8 @@ def row(repo, repo_slug, links, branch, path, head):
     if path != "-":
         changes = "missing"
         if os.path.isdir(path):
-            status = git(path, "status", "--porcelain", "--untracked-files=all", check=False)
-            changes = str(len(status.stdout.splitlines())) if status.returncode == 0 else "unreadable"
+            status = git(path, "status", "--porcelain", "--untracked-files=all", "--ignored=matching", check=False)
+            changes = str(sum(map(lost_on_removal, status.stdout.splitlines()))) if status.returncode == 0 else "unreadable"
         name = Path(path).name
         keys |= {name, os.path.normcase(os.path.abspath(path))}
         if name.startswith("proto-"):
@@ -147,10 +154,8 @@ def remove(repo, rows, names, keep_names):
         sys.exit(f"refused, locked worktree: {' '.join(locked)}; unlock it first")
     for (branch, path), fields in forced.items():
         print(f"overriding keep ({fields[1]}): {branch} {path}")
-    commands = []
-    for branch, path in chosen:
-        commands += [["worktree", "remove", "--force", path]] if path != "-" else []
-        commands += [["branch", "-D", branch]] if branch != "-" else []
+    commands = [["worktree", "remove", "--force", path] for _, path in chosen if path != "-"]
+    commands += [["branch", "-D", branch] for branch in dict.fromkeys(b for b, _ in chosen) if branch != "-"]
     def run(args):
         print("+ git " + " ".join(args), flush=True)
         git(repo, *args)

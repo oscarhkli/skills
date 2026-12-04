@@ -131,6 +131,45 @@ class CleanupTest(unittest.TestCase):
         result = self.run_script("--only", "done")
         self.assertEqual(result.stdout.splitlines()[1].split("\t")[6], "missing", result.stderr)
 
+    def ignore(self, *patterns):
+        (self.app / ".git" / "info" / "exclude").write_text("\n".join(patterns))
+
+    def test_ignored_env_files_are_work_to_lose(self):
+        self.ignore(".env", ".env.*")
+        done = self.root / "trees" / "done"
+        for name in (".env", ".env.local", "sub dir/.env"):
+            with self.subTest(name):
+                secret = done / name
+                secret.parent.mkdir(exist_ok=True)
+                secret.write_text("TOKEN=1")
+                audit = self.run_script("--only", "done")
+                self.assertEqual(audit.stdout.splitlines()[1].split("\t")[6], "1", audit.stderr)
+                self.assert_untouched(self.run_script("--remove", "done"), self.risk_message("done"))
+                secret.unlink()
+        (done / ".env").write_text("TOKEN=1")
+        result = self.run_script("--force-keep", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(done.exists())
+
+    def test_other_ignored_files_do_not_block_removal(self):
+        self.ignore("coverage.txt", "node_modules/")
+        done = self.root / "trees" / "done"
+        (done / "coverage.txt").write_text("ok")
+        (done / "node_modules" / "pkg").mkdir(parents=True)
+        (done / "node_modules" / "pkg" / ".env").write_text("sample")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(done.exists())
+
+    def test_remove_clears_a_branch_checked_out_in_two_worktrees(self):
+        twin = self.root / "trees" / "twin"
+        self.git(self.app, "worktree", "add", "-q", "--force", str(twin), "done")
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.branches(), {"main", "open", "wip"})
+        self.assertFalse((self.root / "trees" / "done").exists())
+        self.assertFalse(twin.exists())
+
     def test_force_keep_covers_a_dirty_target_also_passed_to_remove(self):
         (self.root / "trees" / "done" / "scratch").write_text("lost")
         result = self.run_script("--remove", "done", "--force-keep", "done")
