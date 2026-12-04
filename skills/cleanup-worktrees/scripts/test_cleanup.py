@@ -97,6 +97,20 @@ class CleanupTest(unittest.TestCase):
         self.assert_refused(self.run_script("--remove", "proto-d"), self.risk_message(path.as_posix()))
         self.assertTrue(path.is_dir())
 
+    def test_detached_proto_with_a_deleted_directory_keeps_its_unpushed_commits(self):
+        path = self.root / "trees" / "proto-d"
+        self.git(self.app, "worktree", "add", "-q", "--detach", str(path))
+        self.git(path, "commit", "-q", "--allow-empty", "-m", "detached")
+        shutil.rmtree(path)
+        entry = f"worktree {path.as_posix()}\n"
+        self.assert_refused(self.run_script("--remove", "proto-d"), self.risk_message(path.as_posix()))
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
+        result = self.run_script("--force-keep", "proto-d")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn(entry, self.git(self.app, "worktree", "list", "--porcelain"))
+
     def test_remove_refuses_a_target_whose_status_fails(self):
         path = self.root / "trees" / "done"
         (path / self.git(path, "rev-parse", "--git-path", "index")).write_text("corrupt")
