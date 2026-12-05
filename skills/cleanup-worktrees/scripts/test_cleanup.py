@@ -99,6 +99,11 @@ class CleanupTest(unittest.TestCase):
         result = self.run_script("--only", "done")
         self.assertEqual(result.stdout.splitlines()[1].split("\t")[:2], ["keep", "commits after merge"], result.stderr)
 
+    def test_merged_pr_head_not_a_local_object_is_kept(self):
+        (self.root / "bin" / "prs.json").write_text(json.dumps({"done": [self.pr(1, "MERGED", "1" * 40)]}))
+        result = self.run_script("--only", "done")
+        self.assertEqual(result.stdout.splitlines()[1].split("\t")[:2], ["keep", "commits after merge"], result.stderr)
+
     def test_remove_refuses_a_proto_branch_with_unpushed_commits(self):
         path = self.add_worktree("proto-x")
         self.assert_refused(self.run_script("--remove", "proto-x"), self.risk_message("proto-x"))
