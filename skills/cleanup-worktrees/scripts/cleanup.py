@@ -71,7 +71,8 @@ def classify(repo, repo_slug, branch):
     head = git(repo, "rev-parse", f"refs/heads/{branch}").stdout.strip()
     rules = [
         ("keep", "open PR", lambda p: p["state"] == "OPEN"),
-        ("target", "merged", lambda p: p["state"] == "MERGED" and p["headRefOid"] == head),
+        ("target", "merged", lambda p: p["state"] == "MERGED"
+         and git(repo, "merge-base", "--is-ancestor", head, p["headRefOid"], check=False).returncode == 0),
         ("keep", "commits after merge", lambda p: p["state"] == "MERGED"),
         ("keep", "closed without merge", lambda p: p["state"] == "CLOSED"),
     ]
