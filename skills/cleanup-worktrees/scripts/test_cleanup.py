@@ -85,6 +85,25 @@ class CleanupTest(unittest.TestCase):
     def risk_message(self, name):
         return f"refused, uncommitted or unpushed work: {name}; pass to --force-keep once the human confirms"
 
+    def test_local_behind_pr_head_is_a_merged_target(self):
+        done = self.root / "trees" / "done"
+        self.git(done, "commit", "-q", "--allow-empty", "-m", "on the PR only")
+        head = self.git(done, "rev-parse", "HEAD")
+        self.git(done, "reset", "-q", "--hard", "HEAD~1")
+        (self.root / "bin" / "prs.json").write_text(json.dumps({"done": [self.pr(1, "MERGED", head)]}))
+        result = self.run_script("--only", "done")
+        self.assertEqual(result.stdout.splitlines()[1].split("\t")[:2], ["target", "merged"], result.stderr)
+
+    def test_local_ahead_of_pr_head_is_kept(self):
+        self.git(self.root / "trees" / "done", "commit", "-q", "--allow-empty", "-m", "after merge")
+        result = self.run_script("--only", "done")
+        self.assertEqual(result.stdout.splitlines()[1].split("\t")[:2], ["keep", "commits after merge"], result.stderr)
+
+    def test_merged_pr_head_not_a_local_object_is_kept(self):
+        (self.root / "bin" / "prs.json").write_text(json.dumps({"done": [self.pr(1, "MERGED", "1" * 40)]}))
+        result = self.run_script("--only", "done")
+        self.assertEqual(result.stdout.splitlines()[1].split("\t")[:2], ["keep", "commits after merge"], result.stderr)
+
     def test_remove_refuses_a_proto_branch_with_unpushed_commits(self):
         path = self.add_worktree("proto-x")
         self.assert_refused(self.run_script("--remove", "proto-x"), self.risk_message("proto-x"))
