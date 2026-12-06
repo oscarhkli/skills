@@ -79,6 +79,7 @@ The brief holds:
 - A research brief says that a library, tool or generator it names comes with its link, GitHub stars, weekly downloads or dependents, last release date and number of maintainers. Rank the mainstream pick first and give a reason for a niche one.
 - For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. Finishing a PR's item follows the project's `README.md` in project-brain. A plan does not restate them.
 - For an editing delegate: the absolute path of the worktree it works in.
+- For an editing delegate that opens a PR: one branch and one PR per repo per session. If this session already has an open PR in that repo, push to its branch, whatever files the edit touches, and update its title and description. Open a second PR in the same repo only when a conflict or the human's instruction forces it.
 - For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change. Never drop this line from the brief.
 - A brief never asks a delegate to run evals unless the human asked.
 - If one step makes no progress for 10 minutes, stop it and report where you are.
