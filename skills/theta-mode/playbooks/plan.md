@@ -2,6 +2,7 @@
 
 - A plan is the how for one PR, written when its backlog item is next, so a fresh `theta-agent` can build it without this conversation.
   - Write one only when the code does not show the how. A small item needs only its problem paragraph.
+- A request to "plan" an item ends at the approved written plan. Write no code before the human approves it.
 - Work that splits into independently shippable pieces is an initiative: register it first, per the project's `README.md` in project-brain, before drafting the plan (see `slice.md`).
 
 ## Before drafting
@@ -20,6 +21,7 @@
 
 - Give each section one line of intent. State each fact once, in the section that owns it.
 - A plan has only the sections below, and adds another only when absolutely necessary. Do not copy the shape of older plans in the same folder.
+- Carry no implementation code in a plan. At most the exported signatures that need approval, plus diagrams. Review fixes must not add code or test detail.
 - Every line must change what the implementer does.
   - Findings that repeat the backlog, measured numbers, rejected alternatives and decision history go to the backlog entry or nowhere.
 - Goal: what and why, at most 10 lines.
