@@ -7,6 +7,7 @@ The README of an initiative, filled with an invented example.
 - Write Proposal to confirm only while a proposal is open.
 - Write out the rules in Out of scope. Do not link to drafts.
 - Closing steps hold what this initiative adds. Do not restate the project's `README.md`.
+- Keep every member in Members and in the merge order after it ships. Mark done ones with a colour, never delete them. If the plan PR is still open, put the closing steps in it.
 
 ```markdown
 # IN-001 Export formats
@@ -52,6 +53,6 @@ Do these without asking.
 
 - After each member's PR merges
   - Re-read the remaining briefs against what shipped and fix their assumptions and the merge order.
-  - Delete settled lines from the deferred and decision sections of the remaining members' open PRs.
+  - Delete settled lines from the deferred and decision sections of the remaining members' open PRs. Done members stay.
 - The last member to merge also deletes the export lines in the roadmap.
 ```

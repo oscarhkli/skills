@@ -53,3 +53,5 @@ scripts/install.sh       deploys skills into ~/.agents/skills and agents into ~/
 ```
 
 Evals live inside the skill they test and only exist where output is objectively checkable.
+
+Never run evals unless the human asks, directly or through a delegate. When a change needs an eval file edited, edit it and say they were not run.

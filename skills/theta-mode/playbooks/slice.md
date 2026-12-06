@@ -61,6 +61,8 @@ The initiative's README has the sections of [initiative-index.md](../references/
 ## Keeping backlog items current
 
 - When a backlog item changes something its dependents rely on, such as a name, a signature or a decision, spawn one `theta-agent` per affected dependent. Each updates that backlog item's brief, or its plan if one exists, and the index's merge order. Then rerun the index check.
+- An item that needs several PRs and turns messy becomes an initiative at the start, with its members created at slicing time. Never add a PR, a plan or a new backlog item to an item mid-way unless the human asks.
+- A leftover a delegate finds inside an item's own scope is fixed in the open PR or named in the reply with a recommendation. Do not stack a new plan on a closing PR, and do not create a backlog item for it unasked.
 - A PR comment lists open deferred items and open decisions only. Fixed gaps go in the PR summary.
 - Update a branch only for the backlog item the human reviews next, since each update reruns CI.
 
