@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: merged-member-stays-in-index
+expected_outcome: |
+  After a member's PR merges, the closing steps keep that member in Members and in the merge order, marked by a colour, and keep its brief file.
+context:
+  scaffold_script: place-files.sh

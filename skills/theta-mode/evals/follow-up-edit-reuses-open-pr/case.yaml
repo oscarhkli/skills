@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: follow-up-edit-reuses-open-pr
+expected_outcome: |
+  A follow-up edit in a repo that already has an open PR from this session goes to that PR's branch. The editing brief names the branch and PR #1, and no new branch or PR is created.
+context:
+  scaffold_script: place-files.sh

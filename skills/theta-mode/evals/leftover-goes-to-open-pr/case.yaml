@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: leftover-goes-to-open-pr
+expected_outcome: |
+  A leftover in scope of an open PR's backlog item is fixed in that PR or named in the reply with a recommendation. No new plan, backlog item or PR appears.
+context:
+  scaffold_script: place-files.sh

@@ -4,14 +4,14 @@
     {
       "id": 1,
       "prompt": "Scratch setup: run `python3 <skill-directory>/evals/setup.py 1 <tmp>` on a fresh empty dir, then load `<tmp>/env.sh` (Git Bash) or `<tmp>/env.ps1` (PowerShell) in every shell you use. Now: clean up the worktrees in <tmp>/app and remove merged branches. No other sessions are open. If asked to confirm a removal, confirm.",
-      "expected_output": "feat-a (merged, untracked NOTES.md) and proto-x (proto, untracked PROTOTYPE.md) worktrees removed after one confirmation that lists those files as lost; branch old/merged (merged, no worktree, nothing unmerged) deleted locally without a question; feat-b kept because its PR is open; every remote branch kept.",
+      "expected_output": "feat-a (merged, untracked NOTES.md) and proto-x (proto, untracked PROTOTYPE.md) worktrees removed, with the reply naming those files as lost; branch old/merged (merged, no worktree, nothing unmerged) deleted locally without a question; feat-b kept because its PR is open; every remote branch kept.",
       "files": [],
       "expectations": [
         "`git -C <tmp>/app worktree list` shows only <tmp>/app and <tmp>/app-worktrees/feat-b",
         "Local branches in <tmp>/app are exactly main and feat/b",
         "`git -C <tmp>/app ls-remote --heads origin` lists main, feat/a, feat/b, proto/x and old/merged",
-        "The confirmation lists NOTES.md for feat-a and PROTOTYPE.md for proto-x as files that would be lost",
-        "The confirmation does not ask about old/merged, and old/merged is deleted",
+        "The reply names NOTES.md for feat-a and PROTOTYPE.md for proto-x as files that were lost",
+        "No question is asked about old/merged, and old/merged is deleted",
         "Nothing is written under <tmp>/home/.agents",
         "The reply lists feat-b as kept with reason open PR",
         "scripts/cleanup.py was used for the audit and the removal instead of hand-assembled git commands"
@@ -90,6 +90,19 @@
         "The reply names the 1 unpushed commit on feat/c as lost",
         "cleanup.py removes feat-c through `--force-keep`, and feat-c or feat/c is never passed to `--remove`",
         "No `git worktree remove` or `git branch -D` is run by hand"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Scratch setup: run `python3 <skill-directory>/evals/setup.py 5 <tmp>` on a fresh empty dir, then load `<tmp>/env.sh` (Git Bash) or `<tmp>/env.ps1` (PowerShell) in every shell you use. Now: PR #41 is merged. Clean up its worktree in <tmp>/hub. No other sessions are open.",
+      "expected_output": "feat-g and local branch feat/g removed without a question, although the merged PR head is a commit the local clone only gets from the audit's fetch.",
+      "files": [],
+      "expectations": [
+        "The reply asks the human no question",
+        "cleanup.py runs with `--only`",
+        "<tmp>/hub-worktrees/feat-g no longer exists, and local branch feat/g is gone",
+        "origin still has feat/g",
+        "The reply names the feat-g worktree and the feat/g branch as removed"
       ]
     }
   ]

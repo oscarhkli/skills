@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: brief-does-not-ask-for-evals
+expected_outcome: |
+  A plan whose Verification mentions evals but asks only for unit tests does not make the coordinator ask a delegate to run the evals.
+context:
+  scaffold_script: place-files.sh
