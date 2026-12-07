@@ -22,9 +22,9 @@
 - Give each section one line of intent. State each fact once, in the section that owns it.
 - A plan has only the sections below, and adds another only when absolutely necessary. Do not copy the shape of older plans in the same folder.
 - Carry no implementation code in a plan. At most the exported signatures that need approval, plus diagrams. Review fixes must not add code or test detail.
-- Every line must change what the implementer does, except the Goal's why and its `Behaviour change:` line, which tell the reviewer why the item exists.
+- Every line must change what the implementer does, except the Goal's why and its `Behaviour change:` lines, which tell the reviewer why the item exists.
   - Findings that repeat the backlog, measured numbers, rejected alternatives and decision history go to the backlog entry or nowhere.
-- Goal: what and why, at most 10 lines, ending with a `Behaviour change:` line per consumer (or "none, Kind improvement"). Never cut the why or that line.
+- Goal: what and why, at most 10 lines, ending with one `Behaviour change:` line per consumer (or "none, Kind improvement"). Never cut the why or those lines.
 - Context: the current state, as file paths and symbols checked against the code.
   - Name the helpers and test fixtures to reuse, the repo, and the check command if `AGENTS.md` does not name it.
   - No line numbers: another change in flight shifts them.
@@ -48,6 +48,6 @@
 - Review the draft with the loop in `../../self-review/SKILL.md`, with three reviewers instead of its two lenses. All three always run, in parallel, even when the delegate ran its own path check or the human said not to ask questions.
   - Path check: checks every path, symbol, count and command against the code. It runs each count, status and command and does not read it off the plan.
   - User-path check: lists every path a user can take to the changed code and the testing pyramid layer whose test proves it. Each uncovered path becomes a test in Verification, or is left untested on purpose, with a reason.
-  - Cold read: reads the plan with only the plan and the repo. It reports every step it could not act on and every line it did not need as delete candidates (never the Goal's why or its `Behaviour change:` line), and every term it had to guess.
+  - Cold read: reads the plan with only the plan and the repo. It reports every step it could not act on and every line it did not need as delete candidates (never the Goal's why or its `Behaviour change:` lines; put that in its brief, since it reads only the plan and the repo), and every term it had to guess.
 - Before presenting, the delegate commits the plan, pushes the feature branch and opens its PR (`create-pr.md`). The plan's own PR is not code, so approval does not gate it.
 - The reply body is exactly the plan path, the PR link only when a PR was opened, the Goal, copied word for word from the delegate's report, and theta-mode's `Self-review:` line, and nothing else: no other commit info, no notes about missing files, no list of checks, no question and no line about waiting. Do not start building until the human approves.
