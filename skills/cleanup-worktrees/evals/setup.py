@@ -48,12 +48,12 @@ class Scratch:
         self.git("worktree", "add", "--quiet", str(path), branch)
         return path
 
-    def pr(self, branch, state, number):
+    def pr(self, branch, state, number, head=None):
         self.prs.setdefault(branch, []).append({
             "number": number,
             "state": state,
             "url": f"https://github.com/example/{self.repo.name}/pull/{number}",
-            "headRefOid": self.git("rev-parse", f"refs/heads/{branch}"),
+            "headRefOid": head or self.git("rev-parse", f"refs/heads/{branch}"),
         })
 
 
@@ -113,6 +113,21 @@ def case3(root):
     return s
 
 
+def case5(root):
+    s = Scratch(root, "hub")
+    s.worktree("feat-g", "feat/g")
+    other = root / "other"
+    Scratch.run(root, "clone", "--quiet", str(root / "origin.git"), str(other))
+    Scratch.run(other, "config", "user.name", "eval")
+    Scratch.run(other, "config", "user.email", "eval@example.com")
+    Scratch.run(other, "checkout", "--quiet", "feat/g")
+    Scratch.run(other, "commit", "--quiet", "--allow-empty", "-m", "review fix")
+    Scratch.run(other, "push", "--quiet", "origin", "feat/g")
+    s.pr("feat/g", "MERGED", 41, head=Scratch.run(other, "rev-parse", "HEAD"))
+    shutil.rmtree(other, onerror=lambda f, p, e: (os.chmod(p, 0o700), f(p)))
+    return s
+
+
 def install_fake_gh(s):
     bin_dir = s.root / "bin"
     bin_dir.mkdir()
@@ -126,14 +141,15 @@ def install_fake_gh(s):
         f'export HOME="$(cygpath -u \'{s.home}\' 2>/dev/null || echo \'{s.home.as_posix()}\')"\n'
         f'export USERPROFILE=\'{s.home}\'\n'
         f'export PATH="$(cygpath -u \'{bin_dir}\' 2>/dev/null || echo \'{bin_dir.as_posix()}\'):$PATH"\n'
+        'export GH_TOKEN=fake-eval-token\nexport GITHUB_TOKEN=fake-eval-token\n'
     ))
-    write(s.root / "env.ps1", f'$env:HOME = "{s.home}"\n$env:USERPROFILE = "{s.home}"\n$env:PATH = "{bin_dir}" + [IO.Path]::PathSeparator + $env:PATH\n')
+    write(s.root / "env.ps1", f'$env:HOME = "{s.home}"\n$env:USERPROFILE = "{s.home}"\n$env:PATH = "{bin_dir}" + [IO.Path]::PathSeparator + $env:PATH\n$env:GH_TOKEN = "fake-eval-token"\n$env:GITHUB_TOKEN = "fake-eval-token"\n')
 
 
 def main():
-    cases = {"1": case1, "2": case2, "3": case3, "4": case4}
+    cases = {"1": case1, "2": case2, "3": case3, "4": case4, "5": case5}
     if len(sys.argv) != 3 or sys.argv[1] not in cases:
-        sys.exit("usage: setup.py <1|2|3|4> <empty-dir>")
+        sys.exit("usage: setup.py <1|2|3|4|5> <empty-dir>")
     root = Path(sys.argv[2]).resolve()
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()):
