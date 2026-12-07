@@ -33,10 +33,10 @@ Pick by what the goal needs. Mix them across the backlog items of one initiative
 
 ## A backlog item in an initiative starts as a brief
 
-A brief says what and why. It adds a how only for a non-obvious technical constraint a planner could not find from the code. `plan.md` owns the how: files, tests and steps. It holds:
+A brief is the backlog entry's lead, and the fields below apply to every backlog item, initiative member or not. It says what and why. It adds a how only for a non-obvious technical constraint a planner could not find from the code. `plan.md` owns the how: files, tests and steps. It holds:
 
-- The problem it closes.
-- The behaviour change for each consumer (browser, CLI, API, other services), or "none, Kind improvement".
+- The problem it closes and why, as a `## Goal`.
+- One `Behaviour change:` line per consumer (browser, CLI, API, other services), or "none, Kind improvement".
 - The proving test, described by what it shows, and whether it can fail. A proof that depends on randomness or a long multi-round run must first be shown deterministic, or moved to a lower layer.
 - What it assumes from earlier backlog items.
 - A link to the index's Closing steps.
