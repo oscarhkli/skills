@@ -22,4 +22,4 @@ Have a delegate check a cited claim that matters.
 
 ## While waiting
 
-When you wait on a delegate, reply in two or three short lines: what you delegated and what comes back. Give no partial answer. Present the full answer when the delegate reports.
+When you wait on a delegate, reply in two or three short lines: what you delegated, what comes back, and which run is in progress and how long it usually takes. Give no partial answer. Present the full answer when the delegate reports.

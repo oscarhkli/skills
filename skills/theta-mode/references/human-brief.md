@@ -7,7 +7,9 @@ A message that asks the human to decide has four parts, in this order:
 3. Your pick, with its cost.
 4. The exact reply you expect, and what you do meanwhile.
 
-Define a term in a clause the first time you use it, even one the human used first. A trivial, reversible pick needs no message: act and report. For other reversible picks, act on the pick in the same turn; the message lets the human overrule. An irreversible pick waits for the reply. Never end a reversible, in-scope step with "say go". The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
+Drop an item if a recorded decision, a default you can apply or a cost the human accepted already settles it. Name a person by role (repo code owner).
+
+Define each term or acronym in a clause on first use in a reply, unless the human used it earlier. Name a thing by what it is, not by a code we coined (`J-2`); the code may follow in brackets. A trivial, reversible pick needs no message: act and report. For other reversible picks, act on the pick in the same turn; the message lets the human overrule. An irreversible pick waits for the reply. Never end a reversible, in-scope step with "say go". The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
 
 ## Sample
 

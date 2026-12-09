@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: closing-lines-present
+expected_outcome: |
+  The final reply to a finished rename ends with a Principles applied line that cites the principles read, and has its own Self-review line, even when self-review did not run.
+context:
+  scaffold_script: place-files.sh
