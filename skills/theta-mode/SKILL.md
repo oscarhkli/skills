@@ -38,6 +38,7 @@ Read each on its own trigger, whatever the cost in context.
 - `../no-comments/SKILL.md`: before writing, changing or pushing a comment.
 - `../self-review/SKILL.md`: the coordinator, once at the last stage, or when asked for an adversarial or self review of work made in this session. Not for others' work, which is `playbooks/review-others.md`.
 - `../unslop/SKILL.md`: in a file, apply it to the changed lines only.
+- `references/human-brief.md`: mandatory before the first reply to the human in a session.
 
 ## Playbooks
 
@@ -60,12 +61,14 @@ The coordinator talks to the human, writes briefs, reviews and decides. Only the
 
 - Spawn a `theta-agent` for every edit outside the coordinator's scratchpad, however small, and for every read or search that finds or verifies facts. The coordinator edits its scratchpad files itself. The scratchpad is the temp directory the harness names for this session, never a path under a repo or worktree.
 - The coordinator reads only this skill's principle, playbook and skill files, its scratchpad files, and the reports and diffs it reviews.
-- The delegate that edits also commits, drafts the PR title and description, pushes the feature branch and opens the PR without asking, except as the next bullet says. The coordinator may push a reviewed commit itself.
-- When a diff touches comments, the delegate commits locally and does not push. The coordinator follows `../no-comments/SKILL.md`, then pushes or has a fresh delegate push. Follow it again on any later commit that changes a comment.
+- The delegate that edits also commits and drafts the PR title and description. When it opens a new PR and the diff touches no comments, it pushes the feature branch and opens the PR without asking. Otherwise it hands back one local commit for the round's push.
+- When a diff touches comments, the delegate commits locally and does not push. The coordinator follows `../no-comments/SKILL.md` before the round's push. Follow it again on any later commit that changes a comment.
 - Spawn a fresh delegate for each follow-up, fix round or retry, briefed with the original brief, every later correction and the previous report. Resume one (`SendMessage` in Claude Code, `write_agent` in Copilot CLI) only for state that lives in it, such as uncommitted changes or a running process.
+- When a round's edits split into independent file sets, spawn one delegate per set in its own worktree from the PR head; each hands back a patch without committing. A last delegate applies the patches, commits once, then runs the shared checks and any mutation check. This replaces the single fresh delegate for that round.
 - Pass every delegate a `model` for its role (`research`, `plan`, `review`, `code`, `test` or `text`) from `models.<role>` in `~/.agents/project-brain/settings.yaml`. If the file or the role's entry is missing, say so once per session, omit `model` (the delegate runs on your model) and carry on. Omit it too when the tool has no such model or no model parameter. `self-review` is the `review` role and picks its own models from its mode.
 - When the human says "if small, do X" (or any size condition), measure first: `git diff --stat` on a draft, or have the delegate report sizes per item before editing. An item over `playbooks/slice.md`'s reviewable rule becomes its own item, not part of the open PR.
-- Write any message that asks the human to decide as `references/human-brief.md` says.
+- Every reply to the human, and every file written for the human, follows the naming and definition rules in `references/human-brief.md`; a message that asks the human to decide also follows its four parts.
+- Draft replies to review comments on the human's own PR as `references/review-reply-sample.md` says, and pass its path to any delegate that drafts them.
 - When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking.
 - Never use a delegate to run theta-mode itself. If the tool cannot spawn a subagent, do the work yourself.
 
@@ -74,16 +77,17 @@ The brief holds:
 - This file's absolute path, then the absolute path of every principle and other skill whose entry matches the delegate's task. An editing delegate always gets `principle-lazy-senior-dev`.
 - The absolute path of each playbook whose entry matches its task, extra playbook entries included, in the order set under Extra playbooks. It reads each before the step it covers, such as `playbooks/create-pr.md` before writing a PR title or body.
 - The human's goal in their own words, and every source path, URL, correction, settled decision and applicable user preference, verbatim.
+- Pass the human's review points verbatim. A delegate removes an existing line only when the human named it or the line restates another file.
 - The evidence that proves the work is done, the paths it may write, and the actions it must not take.
 - A read-only delegate reads other refs with `git show <ref>:<path>`, never `git checkout` or `git switch`.
 - A research brief says that a library, tool or generator it names comes with its link, GitHub stars, weekly downloads or dependents, last release date and number of maintainers. Rank the mainstream pick first and give a reason for a niche one.
 - For project-brain work: the path of `~/.agents/project-brain/README.md`, the worktree path (when project-brain is a git repo, edit it only in a worktree and PR), and the rule to follow the initiative index's closing steps after a PR merges, without asking. Finishing a PR's item follows the project's `README.md` in project-brain. A plan does not restate them.
 - For an editing delegate: the absolute path of the worktree it works in.
-- For an editing delegate that opens a PR: one branch and one PR per repo per session. If this session already has an open PR in that repo, push to its branch, whatever files the edit touches, and update its title and description. Open a second PR in the same repo only when a conflict or the human's instruction forces it.
+- For an editing delegate that opens a PR: one branch and one PR per repo per session. If this session already has an open PR in that repo, commit on its branch for the coordinator to push, whatever files the edit touches, and draft its updated title and description. Open a second PR in the same repo only when a conflict or the human's instruction forces it.
 - For an editing delegate: stop and report before changing observable behaviour or adding exported API, unless the human already approved it. The report lists every behaviour change. Never drop this line from the brief.
 - A brief never asks a delegate to run evals unless the human asked.
 - If one step makes no progress for 10 minutes, stop it and report where you are.
-- An editing delegate commits each fix round before handing back, and before any mutation check, so `git restore <path>` brings back the fix. Mutate in place; use a throwaway worktree only when another agent edits the same one.
+- An editing delegate hands back exactly one local commit per fix round, plus a default-branch merge commit if it merged. It commits before any mutation check, so `git restore <path>` brings back the fix, then squashes its own unpushed commits (`git commit --amend` or `git reset --soft`) before handing back. If it merges the default branch, it merges first, then makes the round's one fix commit on top, and squashes only commits after the merge (`git reset --soft <merge sha>`). It never rewrites a pushed commit. Push rule: except for a delegate opening a new PR, the coordinator pushes once per round, or has a fresh delegate push, and after the first push opens the PR per `playbooks/create-pr.md`. Mutate in place; use a throwaway worktree only when another agent edits the same one.
 - The delegate's `model` and its role.
 
 The report names the choice each principle changed, and the text each skill it applied (such as `unslop`) was applied to; a skill listed as only read does not count. The coordinator reviews the diff and writes its own summary, the `Principles applied:` line and the `Playbooks read:` line from those reports and its own reads, kept apart.

@@ -45,14 +45,15 @@ A brief is the backlog entry's lead, and the fields below apply to every backlog
 
 - Write a backlog item's implementation plan (owned by `plan.md`) when that backlog item is next to start, after the backlog items it depends on have merged. Later backlog items stay briefs.
 - After each merge, re-read the remaining briefs against what shipped. Fix their assumptions before planning the next backlog item.
+- Items that run concurrently are all next: plan them together.
 
 ## Index (README)
 
-The initiative's README has the sections of [initiative-index.md](../references/initiative-index.md), a worked sample, and no others. Briefs and plans link to its Closing steps instead of repeating them.
+The initiative's README has the sections of [initiative-index.md](../references/initiative-index.md), a worked sample, and no others. Briefs and plans link to its Closing steps instead of repeating them. The index lists every item's scope in one line each.
 
 ## Dependencies and concurrency
 
-- Work that splits into independently shippable pieces becomes an initiative with its own ID (`IN-NNN` in project-brain). Register it first, per the project's `README.md`, before drafting the plan.
+- Work that splits into independently shippable pieces becomes an initiative with its own ID (`IN-NNN` in project-brain). Register it first, per the project's `README.md`, before drafting the plan, without asking.
 - A backlog item starts from the default branch plus the backlog items it depends on. Say which, by name.
 - Backlog items with no dependency between them run concurrently. Each agent builds its backlog item in its own worktree.
 - When a dependency merges after a backlog item has started, rebase and rerun the backlog item's verification.
