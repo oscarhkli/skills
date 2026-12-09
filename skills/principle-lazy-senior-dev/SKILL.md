@@ -14,6 +14,7 @@ Laziness still requires understanding the problem deeply and finding the simples
 
 - **Behaviour stays.** Never change observable behaviour to make code simpler, unless the human explicitly asks. Observable means anything a caller, user or other system can detect: return values, output, error messages and types, response formats, file and database formats, side effects, ordering. Structure, private names and internals are free to change.
 - **Idiomatic overrides.** When laziness conflicts with the idiomatic or industry-standard way, the idiomatic way wins. State the tradeoff in one line in the result.
+- **Pyramid wins.** On conflict with principle-agent-trust-pyramid, the pyramid wins; a lint or type gate beats a shorter diff.
 - **Prefer deletion.** When asked to refactor or improve, look for removals before additions. Your instinct is to solve problems by adding code and extracting things. Resist it.
 - **Minimum changes.** Make the smallest clean change that solves the problem. Avoid boilerplate.
 - **Flatten hierarchy.** Avoid deep call chains and abstraction. Three files or layers is the maximum. Beyond that, suggest a refactor.

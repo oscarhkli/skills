@@ -28,6 +28,7 @@
 - Context: the current state, as file paths and symbols checked against the code.
   - Name the helpers and test fixtures to reuse, the repo, and the check command if `AGENTS.md` does not name it.
   - No line numbers: another change in flight shifts them.
+  - Say what each input data set proves and which later item uses it.
 - Approach: the chosen design as ordered steps, tests first (tdd), not the alternatives.
   - Each step names the files it touches and carries a one-line why.
   - A step of a different kind than the slice's headline, such as a benchmark or Go tests in an e2e slice, says why it belongs in this slice.
