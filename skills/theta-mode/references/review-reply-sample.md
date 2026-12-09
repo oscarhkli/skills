@@ -17,7 +17,7 @@ A reviewer asks to gate the new export block on a feature switch.
 ### Bad
 
 ```markdown
-### src/Export/Runner.cs:42 (r1847)
+### export/runner.go:42 (r1847)
 
 **Reply:** Good catch. Here is how I handled J-2.
 
@@ -39,7 +39,7 @@ Limitations: the switch is read on every call. I opened a follow-up issue (#123)
 ### Good
 
 ```markdown
-### src/Export/Runner.cs:42 (r1847)
+### export/runner.go:42 (r1847)
 
 **Reviewer:** > Please gate this block on the feature switch [...]
 

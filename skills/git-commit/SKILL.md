@@ -12,9 +12,9 @@ Format every commit message per **Conventional Commits 1.0.0**.
 - New branch: `<type>/<short-kebab-summary>`, same types as commits.
   - Exception: the throwaway `proto/<topic>` branch from the prototype playbook, never pushed.
 - Stage only the files of this one logical change, by explicit path. Never `git add -A`, `git add .` or `git add -f`.
-  - If the human already staged files, commit exactly those.
+  - If the user already staged files, commit exactly those.
   - Mention unrelated changes you left unstaged in the reply.
-- Make as few commits as possible in an agent run, because the human reviews every commit. Never make many small commits, or a commit and push per step.
+- Make as few commits as possible in an agent run. Never make many small commits, or a commit and push per step.
   - Before pushing, squash your local unpushed commits into one.
   - Exception: when you need CI to verify something, push only what CI needs.
 - Footer: when an AI agent authored or materially contributed to the change, end with a `Co-Authored-By:` line, one blank line after any body.
