@@ -39,7 +39,7 @@ Read each on its own trigger, whatever the cost in context.
 
 - `../no-comments/SKILL.md`: before writing, changing or pushing a comment.
 - `../self-review/SKILL.md`: the coordinator, once at the last stage, or when asked for an adversarial or self review of work made in this session. Not for others' work, which is `playbooks/review-others.md`.
-- `../ts-idiom/SKILL.md`: writing, reviewing or explaining TypeScript or React code, and every brief for a delegate that writes it.
+- `../<language>-idiom/SKILL.md` (for example `../go-idiom/SKILL.md`, `../ts-idiom/SKILL.md`): writing, reviewing, refactoring or explaining code in that language, when its skill is installed, and every brief for a delegate that writes it.
 - `../unslop/SKILL.md`: in a file, apply it to the changed lines only.
 - `references/human-brief.md`: before the first reply or file for the human in a session. Its naming and definition rules apply to all of them, its four parts to a message that asks for a decision.
 
