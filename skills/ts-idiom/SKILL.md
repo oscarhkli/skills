@@ -7,7 +7,7 @@ description: Use when writing, reviewing or explaining TypeScript or React code 
 
 ## Readability
 
-- A reader who knows Go or Java but not TypeScript beats short code. When idiomatic and readable conflict, name the tradeoff in one line.
+- Readable for a reader who knows Go or Java but not TypeScript beats short code. When idiomatic and readable conflict, name the tradeoff in one line.
 - Chained `.map`, `.filter` and `.flatMap` are fine. Avoid the `[]`-as-skip `flatMap` trick.
 - Use `?`, `?.`, `??` and ternaries only when simple: the whole right-hand side of a named const. Never inside an object literal, a call, a callback or a longer condition. Never nest ternaries.
 - Write no code comments. Lint bans them; explanations live in chat or the PR.
