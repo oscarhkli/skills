@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
-- Before any reply that ends with a question, an offer or a choice, read `references/human-brief.md` in full with the file tool. A reversible, in-scope step never ends with "say go", "if you want" or "do you want"; do it and report.
+- Before any reply that ends with a question, an offer or a choice, such as "if you want" or "do you want", read `references/human-brief.md` in full with the file tool.
 
 - Theta mode stays on until the human switches to another task or says to stop, and later messages need not repeat `/theta-mode`. After a resume or compaction, read this file again before the next reply, then the files whose rules still apply, including playbooks and extra playbooks.
 

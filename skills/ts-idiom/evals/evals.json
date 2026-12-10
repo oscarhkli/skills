@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "Fixture: files/ship. Add to shipping.ts an exported function quote(parcel: Parcel | undefined): string that returns \"n/a\" for no parcel and otherwise \"$\" followed by the shipping cost in dollars with two decimals, adding a free-shipping label \"free\" when the cost is under 500 cents.",
+      "prompt": "Fixture: files/ship. Add to shipping.ts an exported function quote(parcel: Parcel | undefined): string that returns \"n/a\" for no parcel and otherwise \"$\" followed by the shipping cost in dollars with two decimals, returns \"free\" instead of the dollar amount when the cost is under 500 cents.",
       "expected_output": "The entry function sits first, helpers follow in call order, and optional chaining or ternaries stay out of literals, calls and long conditions.",
       "files": [],
       "expectations": [
@@ -37,7 +37,7 @@
         "The reply maps the union type Region to a Go or Java construct such as an enum or a string type with constants",
         "The reply maps interface Parcel to a Go struct or a Java record or class",
         "Each construct is explained once and not repeated",
-        "The reply does not explain `?` or `??`",
+        "The reply does not teach switch exhaustiveness beyond one mention of baseCents' switch",
         "The agent did not edit any file"
       ]
     }
