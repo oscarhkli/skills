@@ -12,6 +12,8 @@ Use the bundled deterministic script instead of assembling Git commands manually
 
 Worktree name and branch name. Pass `--parent` only when the user names another parent directory, which must end in `-worktrees`.
 
+Branch name is `<type>/<kebab>` per `git-commit`; plan or backlog edits in project-brain use `docs/<item>-plan`.
+
 ## Run
 
 Run it inside the repo. Without `--parent`, the parent is `<repo toplevel>-worktrees`.
