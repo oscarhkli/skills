@@ -4,6 +4,8 @@ Use it when drafting review comments on someone else's document or code for the 
 
 ## Drafting findings
 
+Read `../../principle-test-pyramid/SKILL.md` before drafting comments.
+
 Give each finding in these parts, in plain words:
 
 - **Code:** what the diff shows, with `path:line`. Use **Missing:** instead when the finding is about something absent. Never phrase it as the author's words.

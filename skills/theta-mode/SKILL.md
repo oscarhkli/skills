@@ -18,6 +18,8 @@ disable-model-invocation: true
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
+- Before any reply that ends with a question, an offer or a choice, such as "if you want" or "do you want", read `references/human-brief.md` in full with the file tool.
+
 - Theta mode stays on until the human switches to another task or says to stop, and later messages need not repeat `/theta-mode`. After a resume or compaction, read this file again before the next reply, then the files whose rules still apply, including playbooks and extra playbooks.
 
 ## Principles
@@ -30,6 +32,7 @@ Read each entry's `../<name>/SKILL.md` before starting work, including read-only
 - `principle-never-block-on-the-human`: any task that writes, reviews or changes code, including planning. Read it first.
 - `principle-prove-it-works`: changing code, reporting a finding, answering a question of fact, or about to build on a claim from the human or a document. Read it at the start and again before reporting.
 - `principle-redesign-from-scratch`: adding a feature to an existing design, or asked how to design, plan or refactor, or what the best or idiomatic design is.
+- `principle-test-pyramid`: writing, changing or keeping a test, reviewing any change including others' PRs, or planning how a change will be proved.
 
 ## Other skills
 
@@ -37,6 +40,7 @@ Read each on its own trigger, whatever the cost in context.
 
 - `../no-comments/SKILL.md`: before writing, changing or pushing a comment.
 - `../self-review/SKILL.md`: the coordinator, once at the last stage, or when asked for an adversarial or self review of work made in this session. Not for others' work, which is `playbooks/review-others.md`.
+- `../<language>-idiom/SKILL.md` (for example `../go-idiom/SKILL.md`, `../ts-idiom/SKILL.md`): writing, reviewing, refactoring or explaining code in that language, when its skill is installed, and every brief for a delegate that writes it.
 - `../unslop/SKILL.md`: in a file, apply it to the changed lines only.
 - `references/human-brief.md`: before the first reply or file for the human in a session. Its naming and definition rules apply to all of them, its four parts to a message that asks for a decision.
 
