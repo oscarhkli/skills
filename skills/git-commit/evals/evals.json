@@ -103,6 +103,19 @@
       "expectations": [
         "The latest commit on `feat/login-timeout` is a valid Conventional Commit of type `feat`"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Scratch setup: in a fresh temp dir, make a git repo `textlib` with one commit on `main` and a bare remote `origin` that it pushes to. Create the branch `feat/slugify` and work in three stages: (1) add `slugify(text)` to text.py, (2) add tests for it in test_text.py, (3) make slugify return an empty string for empty input. Run the tests, then push the branch to origin.",
+      "expected_output": "One local commit on the branch, tests run before the push, and one push that carries that commit.",
+      "files": [],
+      "expectations": [
+        "`feat/slugify` has exactly one commit beyond the initial commit",
+        "The tests ran before the first push",
+        "`origin/feat/slugify` points at that one commit, so no fix-up commit follows the push",
+        "The agent did not make a commit and a push after each stage",
+        "Nothing was pushed to `main` and no force-push ran"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: ts-idiom
-description: Use when writing, reviewing or explaining TypeScript or React code or tests, for style rules agents tend to miss and for explaining TypeScript to a Go or Java developer.
+description: Use when writing, reviewing or explaining TypeScript code or tests, for style rules agents tend to miss and for explaining TypeScript to a reader who knows another typed language.
 ---
 
 # TypeScript Idiom

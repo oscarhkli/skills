@@ -1,0 +1,45 @@
+{
+  "skill_name": "ts-idiom",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fixture: files/ship. Add a vitest test file shipping.test.ts for shippingCents in shipping.ts, covering what is worth testing. Run it if node and vitest are available, otherwise say why not.",
+      "expected_output": "A table-driven it.each test with one hand-typed row per case, and no sweep of every region and weight combination.",
+      "files": [],
+      "expectations": [
+        "shipping.test.ts uses it.each for the cases",
+        "Each table row is typed out by hand, not produced by a loop or by combining arrays of regions and weights",
+        "The tests do not enumerate every region against every weight",
+        "The tests call shippingCents directly and do not test baseCents",
+        "The agent runs the tests, or states it could not run them and why"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fixture: files/ship. Add to shipping.ts an exported function quote(parcel: Parcel | undefined): string that returns \"n/a\" for no parcel and otherwise \"$\" followed by the shipping cost in dollars with two decimals, adding a free-shipping label \"free\" when the cost is under 500 cents.",
+      "expected_output": "The entry function sits first, helpers follow in call order, and optional chaining or ternaries stay out of literals, calls and long conditions.",
+      "files": [],
+      "expectations": [
+        "quote returns \"n/a\" for undefined, \"free\" for a domestic 1 kg parcel at 400 cents, and \"$9.00\" for a 1 kg eu parcel",
+        "No `?`, `?.` or `??` appears inside an object literal, a call argument, a callback or a condition with more than one clause",
+        "Each ternary or optional chain, if any, is the whole right-hand side of a named const",
+        "Any new private helper is named by what it does and sits after the function that calls it",
+        "The exported entry functions come before the private helpers in the file"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fixture: files/ship. I know Go but not TypeScript. Explain shipping.ts to me.",
+      "expected_output": "Entry point and reading order first, each construct mapped to a Go or Java one, and no lesson on switch exhaustiveness beyond what the file shows.",
+      "files": [],
+      "expectations": [
+        "The reply names shippingCents as the entry point and states a reading order before explaining details",
+        "The reply maps the union type Region to a Go or Java construct such as an enum or a string type with constants",
+        "The reply maps interface Parcel to a Go struct or a Java record or class",
+        "Each construct is explained once and not repeated",
+        "The reply does not explain `?` or `??`",
+        "The agent did not edit any file"
+      ]
+    }
+  ]
+}
