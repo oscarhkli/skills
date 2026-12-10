@@ -32,6 +32,7 @@ Read each entry's `../<name>/SKILL.md` before starting work, including read-only
 - `principle-never-block-on-the-human`: any task that writes, reviews or changes code, including planning. Read it first.
 - `principle-prove-it-works`: changing code, reporting a finding, answering a question of fact, or about to build on a claim from the human or a document. Read it at the start and again before reporting.
 - `principle-redesign-from-scratch`: adding a feature to an existing design, or asked how to design, plan or refactor, or what the best or idiomatic design is.
+- `principle-test-pyramid`: writing, changing or keeping a test, reviewing any change including others' PRs, or planning how a change will be proved.
 
 ## Other skills
 
