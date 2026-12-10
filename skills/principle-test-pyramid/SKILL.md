@@ -1,6 +1,6 @@
 ---
 name: principle-test-pyramid
-description: Put each test at the lowest level that can fail for its claim (unit, integration, end to end), in your own work and in review. Unrelated to where a rule or check goes, which is principle-agent-trust-pyramid.
+description: Put each test at the lowest level that can fail for its claim (unit, integration, end to end), in your own work and in review.
 disable-model-invocation: true
 ---
 
