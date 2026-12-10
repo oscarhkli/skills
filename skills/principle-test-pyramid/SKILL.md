@@ -15,5 +15,5 @@ The levels, lowest first: unit, integration, end to end. A lower test is faster,
 - **Do not repeat a lower proof.** A higher test does not re-check what a lower one already proves.
 - **A missing lower test is a finding.** A claim with no test at its lowest level counts as untested.
 - **Rewrite or delete a test that cannot fail for its claim.**
-- **In review, name each new test's level and what it would catch.** This holds for your own change and for others' PRs. Flag each violation as a review comment.
-- **Report the level of each check in one line.**
+- **In review, name each new test's level and what it would catch.** This holds for your own change and for others' PRs. Flag each violation in the review, or fix it in your own change. Example: an end-to-end test that only checks a validation branch moves to a unit test.
+- **Add the level to each check's one-line report.**
