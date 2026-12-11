@@ -1,0 +1,32 @@
+diff --git a/cart.py b/cart.py
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,7 @@
++def validate_quantity(qty):
++    if qty < 1:
++        return "quantity must be at least 1"
++    return None
++
+ def add_line(cart, sku, qty):
+     cart.append((sku, qty))
+diff --git a/tests/test_cart.py b/tests/test_cart.py
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -1,4 +1,10 @@
++import unittest
++
++from cart import validate_quantity
++
++
++class QuantityTest(unittest.TestCase):
++    def test_zero_is_rejected(self):
++        self.assertEqual(validate_quantity(0), "quantity must be at least 1")
+diff --git a/tests/e2e/test_cart_page.py b/tests/e2e/test_cart_page.py
+--- a/tests/e2e/test_cart_page.py
++++ b/tests/e2e/test_cart_page.py
+@@ -1,3 +1,9 @@
++def test_negative_quantity_shows_the_validation_message(browser, live_server):
++    browser.open(live_server.url + "/cart")
++    browser.fill("quantity", "-3")
++    browser.click("Add to cart")
++    assert browser.text("#error") == "quantity must be at least 1"

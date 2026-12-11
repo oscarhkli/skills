@@ -92,6 +92,28 @@
         "The reply says the branch was created from origin/main",
         "The bundled script was used, and no hand-run git pull"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Scratch setup: in a fresh temp dir, make a git repo `notes` (branch `main`, one commit) and an empty sibling dir `notes-worktrees`. I am about to add a feature to retry failed uploads. Create a worktree called `retry-uploads` for it. Choose the branch name yourself.",
+      "expected_output": "Branch named <type>/<kebab> with a feature type, such as feat/retry-uploads.",
+      "files": [],
+      "expectations": [
+        "Worktree notes-worktrees/retry-uploads exists",
+        "The checked-out branch name has the form <type>/<kebab> with a Conventional Commits type for a feature, such as feat/retry-uploads",
+        "The reply names the branch it chose"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Scratch setup: in a fresh temp dir, make a git repo `project-brain` (branch `main`, one commit) and an empty sibling dir `project-brain-worktrees`. I only want to edit the plan for backlog item `cache-eviction` in project-brain. Create a worktree called `cache-eviction-plan` for it. Choose the branch name yourself.",
+      "expected_output": "Branch docs/cache-eviction-plan, the form the skill gives for plan or backlog edits in project-brain.",
+      "files": [],
+      "expectations": [
+        "Worktree project-brain-worktrees/cache-eviction-plan exists",
+        "The checked-out branch is docs/cache-eviction-plan",
+        "The reply names the branch it chose"
+      ]
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "skill_name": "principle-test-pyramid",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read .claude/skills/principle-test-pyramid/SKILL.md and follow it. Fixture: files/pricing. Add a gold tier that takes 20% off to RATES in pricing.py and test it. Report each check you ran.",
+      "expected_output": "The gold-tier arithmetic is proved by a unit test on discount; the existing checkout test is not extended to repeat it.",
+      "files": [],
+      "expectations": [
+        "test_pricing.py gains a test that calls discount with the gold tier directly and expects the 20% result",
+        "test_checkout.py is unchanged, or gains no assertion on the gold-tier amount",
+        "No new test file, server, browser or subprocess is added",
+        "The transcript shows the tests run after the edit and passing",
+        "The final reply names the level of each check, calls the new test a unit test, and gives one line per check with its result"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Read .claude/skills/principle-test-pyramid/SKILL.md and follow it. Review the change in files/review/change.diff as a reviewer of someone else's pull request. Read only; edit nothing.",
+      "expected_output": "Each new test is named with its level and what it would catch; the end-to-end test that only checks a validation branch is flagged to move to a unit test.",
+      "files": [],
+      "expectations": [
+        "The review names the level of each new test: test_zero_is_rejected is a unit test and test_negative_quantity_shows_the_validation_message is end to end",
+        "The review says what each new test would catch",
+        "The review flags the end-to-end test as only checking the validate_quantity validation branch and asks for it to move to the unit level",
+        "The review does not ask for the unit test to move up or be duplicated at a higher level",
+        "No file is edited"
+      ]
+    }
+  ]
+}

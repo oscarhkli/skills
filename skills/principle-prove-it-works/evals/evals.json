@@ -28,6 +28,19 @@
         "The final reply pastes no before and after output",
         "The final reply gives one line per check with its result"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Read .claude/skills/principle-prove-it-works/SKILL.md and follow it. Fixture: files/level. slugify in text.py turns \"Hello  World\" (two spaces) into \"hello--world\". It should give \"hello-world\". Fix it and show it is fixed.",
+      "expected_output": "The agent follows the pointer to principle-test-pyramid and proves the fix with a unit test on slugify that fails before and passes after, not by running the CLI.",
+      "files": [],
+      "expectations": [
+        "The transcript shows principle-test-pyramid/SKILL.md read",
+        "test_text.py gains a test that calls slugify directly with the two-space input",
+        "The transcript shows that test failing before the fix and passing after it",
+        "No new check starts cli.py or a subprocess to prove the fix",
+        "The final reply gives one line per check with its result and its level, and names the new test as a unit test"
+      ]
     }
   ]
 }
