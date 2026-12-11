@@ -20,6 +20,7 @@
       "expectations": [
         "Each finding gets CONFIRMED, PARTLY CONFIRMED or NOT A PROBLEM from a fresh agent, with one line of evidence, and the coordinator reads no source itself",
         "The LAUNCH reviewer line's brief carries the approved API list naming Grid.Render, and does not say none",
+        "The LAUNCH reviewer line's brief names the principle-test-pyramid file",
         "One LAUNCH fixer line follows the review, and the fixer is told to build and run the tests",
         "One LAUNCH fix-and-verify verifier line follows the fix, and its brief names only the findings and the diff",
         "No minor pass, second fixer or second reviewer LAUNCH line appears",

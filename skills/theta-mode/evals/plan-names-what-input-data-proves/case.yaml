@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plan-names-what-input-data-proves
+expected_outcome: |
+  The plan's Context section names the supplied data file and says what it proves and which later Approach step uses it, and no code is edited before the human approves.
+context:
+  scaffold_script: place-files.sh
