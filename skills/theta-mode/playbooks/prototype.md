@@ -57,7 +57,7 @@ Only what the decision needs, no fixed length:
 
 Each prototype writes a `PROTOTYPE.md` to the work item, where the project's `README.md` in project-brain says it lives, not into its worktree; with no item, where that README says drafts live. When the prototype serves a plan, it writes `PROTOTYPE-<topic>.md` beside that plan instead. Glob tools skip linked directories, so list that directory with `ls` or `view`. The file holds the same text the subagent reports in chat: each candidate's result with the path of its evidence, the recommendation, the references found and what was not tested.
 
-If the decision is still open, say what is open and give the next options with your pick, per `../references/human-brief.md`.
+If the decision is still open, say what is open. Act on a pick `../../principle-never-block-on-the-human/SKILL.md` lets you take and report it; give the human options, per `../references/human-brief.md`, only for a decision it leaves to them.
 
 ## After the report
 

@@ -28,6 +28,8 @@ For every other target and every `keep` row the human named, run `git -C <worktr
 
 `python3 "<skill-directory>/scripts/cleanup.py" "<repo>" --remove <branch-or-worktree>...` with the clean targets and the confirmed targets. Add `--force-keep <branch-or-worktree>...` for the confirmed `keep` rows and the confirmed targets with changes or unpushed commits, or use it alone. `--remove` refuses a target with either.
 
+Removal stops processes and Docker containers rooted in the target without asking; the human's instruction is the authorisation.
+
 ## Response
 
 Report what was removed and everything kept with its reason.
