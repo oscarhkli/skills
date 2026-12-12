@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
-- Before any reply that ends with a question, an offer or a choice, such as "if you want" or "do you want", read `references/human-brief.md` in full with the file tool.
+- A reply ends with a question only for a decision `../principle-never-block-on-the-human/SKILL.md` leaves to the human. Before writing one, read `references/human-brief.md` in full with the file tool.
 
 - Theta mode stays on until the human switches to another task or says to stop, and later messages need not repeat `/theta-mode`. After a resume or compaction, read this file again before the next reply, then the files whose rules still apply, including playbooks and extra playbooks.
 
@@ -72,7 +72,7 @@ The coordinator talks to the human, writes briefs, reviews and decides. Only the
 - Pass every delegate a `model` for its role (`research`, `plan`, `review`, `code`, `test` or `text`) from `models.<role>` in `~/.agents/project-brain/settings.yaml`. If the file or the role's entry is missing, say so once per session, omit `model` (the delegate runs on your model) and carry on. Omit it too when the tool has no such model or no model parameter. `self-review` is the `review` role and picks its own models from its mode.
 - When the human says "if small, do X" (or any size condition), measure first: `git diff --stat` on a draft, or have the delegate report sizes per item before editing. An item over `playbooks/slice.md`'s reviewable rule becomes its own item, not part of the open PR.
 - Replies to review comments on the human's own PR follow `references/review-reply-sample.md`; put its path in the brief of a delegate that drafts them.
-- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking.
+- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking. Cleanup stops whatever runs from the worktree. A server started for the human lasts until the merge, so never ask about it and never promise to keep it longer.
 - Never use a delegate to run theta-mode itself. If the tool cannot spawn a subagent, do the work yourself.
 
 The brief holds:

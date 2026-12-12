@@ -17,7 +17,7 @@ Test: could one grep, one file read or one command answer it with evidence? If y
 ## Who
 
 - One fresh `theta-agent` per prototype, focused on ONE topic. Do not expand the scope. A new question found on the way goes into the report as a follow-up and is not built.
-- A prototype is boxed: one fresh subagent, one build round, one report. An unanswered question is reported as open, not chased with another round. The human decides.
+- A prototype is boxed: one fresh subagent, one build round, one report. An unanswered question is reported as open, not chased with another round.
 - One open question gets at most 3 prototypes by default, one per candidate answer, each built by its own fresh subagent. Each prototype checks only the few assumptions behind its own candidate.
 - The coordinator writes the candidate and its assumptions in plain words in the brief, each assumption with the result that would disprove it.
 
@@ -57,7 +57,7 @@ Only what the decision needs, no fixed length:
 
 Each prototype writes a `PROTOTYPE.md` to the work item, where the project's `README.md` in project-brain says it lives, not into its worktree; with no item, where that README says drafts live. When the prototype serves a plan, it writes `PROTOTYPE-<topic>.md` beside that plan instead. Glob tools skip linked directories, so list that directory with `ls` or `view`. The file holds the same text the subagent reports in chat: each candidate's result with the path of its evidence, the recommendation, the references found and what was not tested.
 
-If the decision is still open, say what is open and give the next options with your pick, per `../references/human-brief.md`.
+If the decision is still open, say what is open. Act on a pick `../../principle-never-block-on-the-human/SKILL.md` lets you take and report it; give the human options, per `../references/human-brief.md`, only for a decision it leaves to them.
 
 ## After the report
 

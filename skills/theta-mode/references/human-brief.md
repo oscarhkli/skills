@@ -1,6 +1,6 @@
 # Human brief
 
-A message that asks the human to decide has four parts, in this order:
+A message that asks the human to decide has four parts, in this order. It is only for a decision `../../principle-never-block-on-the-human/SKILL.md` leaves to the human:
 
 1. The situation, in plain business words with named actors.
 2. The question, on its own line starting `Question:`. One decision per message; send a second decision in a later message.
@@ -9,7 +9,7 @@ A message that asks the human to decide has four parts, in this order:
 
 Drop an item if a recorded decision, a default you can apply or a cost the human accepted already settles it. Name a person by role (repo code owner).
 
-Define each term or acronym in a clause on first use in a reply, unless the human used it earlier. Name a thing by what it is, not by a code we coined (`J-2`); the code may follow in brackets. A trivial, reversible pick needs no message: act and report. For other reversible picks, act on the pick in the same turn; the message lets the human overrule. An irreversible pick waits for the reply. Never end a reversible, in-scope step with "say go". The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
+Define each term or acronym in a clause on first use in a reply, unless the human used it earlier. Name a thing by what it is, not by a code we coined (`J-2`); the code may follow in brackets. Do a pick that principle does not leave to the human and report it as done in plain sentences, with no `Question:` line. An irreversible pick waits for the reply. The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
 
 ## Sample
 
@@ -25,10 +25,14 @@ The nightly export job sometimes cannot get a database lock, because another job
 
 ### Good
 
-> The nightly export needs a database lock, and the cleanup job sometimes holds it. When the lock is taken, the export waits one minute and asks again.
+Where a helper lives changes nothing a user sees, so it is reported as done: "The code that waits for the lock is now its own function inside the export job. To undo it, revert that commit."
+
+Deleting data cannot be undone, so it is asked:
+
+> The cleanup job holds the database lock for an hour because it reads through export records older than a year. Deleting those records shortens this, and they cannot be brought back.
 >
-> Question: should the export ask again forever, or give up after 5 tries?
+> Question: should I delete the export records older than a year?
 >
-> My pick: give up after 5 tries. A stuck export then shows up as a failed run the same morning, where retrying forever hides it until someone notices the missing file. The cost: on a bad night the export does not run.
+> My pick: delete them. The export then gets the lock sooner. The cost: the history of those old exports is gone for good.
 >
-> Reply "5" to accept, or a different number. I proceed with 5 meanwhile.
+> Reply "delete" or "keep". Meanwhile the records stay as they are.

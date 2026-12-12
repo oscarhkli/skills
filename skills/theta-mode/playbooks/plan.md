@@ -36,6 +36,7 @@
 - Verification: how the problem is shown solved, with the exact commands and expected output. It also holds what counts as success.
   - Can a test prove it at each layer of the testing pyramid (unit, handler or API, CLI, browser; a layer that fits none of them, such as scene tests with mocks, goes with the nearest one)? A layer left out says why.
   - Each path a user can take to the changed code (retry, reload, repeat, error) gets a check at the layer the user acts on (browser for web).
+  - A visible change names the screenshots (or video) the PR will show.
 - Open items: only decisions `../../principle-never-block-on-the-human/SKILL.md` leaves to the human, and unresolved self-review results (`OPEN ITEMS`, `NEEDS HUMAN`, `REVIEW FAILED`), written here before presenting, each naming the task it blocks. Omit the section when there are none.
 
 ## Writing

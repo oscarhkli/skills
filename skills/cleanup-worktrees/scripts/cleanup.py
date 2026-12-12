@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 import argparse
+import contextlib
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 GH = shutil.which("gh") or "gh"
@@ -57,6 +60,75 @@ def lost_on_removal(line):
     return name == ".env" or name.startswith(".env.")
 
 
+def under(path, root):
+    real, root = (os.path.normcase(os.path.realpath(p)) for p in (path, root))
+    return real == root or real.startswith(root + os.sep)
+
+
+def processes_under(root):
+    output = subprocess.run(
+        ["lsof", "-a", "-d", "cwd", "-Fpcn"], cwd="/", capture_output=True, text=True, errors="replace"
+    ).stdout
+    found, fields = {}, {}
+    for line in output.splitlines():
+        key, value = line[:1], line[1:]
+        if key == "p":
+            fields = {"p": int(value)}
+        elif key == "c":
+            fields["c"] = value
+        elif key == "n" and os.path.isabs(value) and under(value, root):
+            found[fields["p"]] = fields.get("c", "?")
+    table = subprocess.run(["ps", "-axo", "pid=,ppid="], capture_output=True, text=True, check=True).stdout
+    parents = dict(map(int, line.split()) for line in table.splitlines())
+    pid = os.getpid()
+    while pid in parents:
+        found.pop(pid, None)
+        pid = parents.pop(pid)
+    found.pop(pid, None)
+    return found
+
+
+def stop_processes(root):
+    if not shutil.which("lsof"):
+        print(f"skip: lsof not found, processes under {root} left running")
+        return
+    found = processes_under(root)
+    for pid, command in found.items():
+        print(f"stopping process {pid} {command}", flush=True)
+        with contextlib.suppress(OSError):
+            os.kill(pid, signal.SIGTERM)
+    deadline = time.monotonic() + 3
+    while found and time.monotonic() < deadline:
+        time.sleep(0.1)
+        found = dict.fromkeys(found.keys() & processes_under(root).keys())
+    for pid in found:
+        with contextlib.suppress(OSError):
+            os.kill(pid, signal.SIGKILL)
+
+
+def docker(*args):
+    return subprocess.run(["docker", *args], capture_output=True, text=True, check=True, timeout=30).stdout
+
+
+def remove_containers(root):
+    labels = '{{.Label "com.docker.compose.project.working_dir"}}\t{{.Label "worktree"}}'
+    try:
+        lines = docker("ps", "-a", "--format", "{{.ID}}\t{{.Names}}\t" + labels).splitlines()
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"skip: docker unavailable, containers for {root} left running ({error})")
+        return
+    for fields in (line.split("\t") for line in lines):
+        if len(fields) < 2:
+            continue
+        container, name, *paths = fields
+        if any(os.path.isabs(path) and under(path, root) for path in paths):
+            print(f"removing container {container} {name}", flush=True)
+            try:
+                docker("rm", "-f", container)
+            except (OSError, subprocess.SubprocessError) as error:
+                print(f"skip: container {container} {name} not removed ({error})")
+
+
 def classify(repo, repo_slug, branch):
     if branch == "-":
         return "keep", "no PR", None
@@ -101,7 +173,7 @@ def row(repo, repo_slug, links, branch, path, head):
             tip = f"refs/heads/{branch}" if branch != "-" else head
             unpushed = git(repo, "rev-list", "--count", tip, "--not", "--remotes").stdout.strip()
         real = os.path.normcase(os.path.realpath(path))
-        link = next((n for n, target in links if target == real or target.startswith(real + os.sep)), None)
+        link = next((n for n, target in links if under(target, real)), None)
         if link:
             cls, reason = "keep", f"linked: {link}"
     state, url = (pr["state"], pr["url"]) if pr else ("-", "-")
@@ -161,6 +233,8 @@ def remove(repo, rows, names, keep_names):
 
     for _, path in chosen:
         if path != "-":
+            stop_processes(path)
+            remove_containers(path)
             run(["worktree", "remove", "--force", path])
     failed = []
     checked_out = {branch: path for path, branch, _, _ in worktrees(repo)}

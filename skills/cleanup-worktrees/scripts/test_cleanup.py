@@ -1,15 +1,35 @@
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import unittest
+from itertools import count
 from pathlib import Path
+from unittest import mock
+
+import cleanup
 
 HERE = Path(__file__).resolve().parent
 SCRIPT = HERE / "cleanup.py"
 FAKE_GH = HERE.parent / "evals" / "fake_gh.py"
+FAKE_DOCKER = """#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+
+state = Path(__file__).with_name("docker.json")
+data = json.loads(state.read_text())
+if data["down"]:
+    sys.exit("Cannot connect to the Docker daemon")
+if sys.argv[1] == "ps":
+    for row in data["containers"]:
+        print("\\t".join(row))
+else:
+    with state.with_name("docker.log").open("a") as log:
+        log.write(" ".join(sys.argv[1:]) + "\\n")
+"""
 
 
 class CleanupTest(unittest.TestCase):
@@ -22,6 +42,9 @@ class CleanupTest(unittest.TestCase):
         shutil.copy(FAKE_GH, bin_dir / "gh")
         (bin_dir / "gh").chmod(0o755)
         (bin_dir / "gh.cmd").write_text(f'@"{sys.executable}" "{bin_dir / "gh"}" %*\r\n')
+        (bin_dir / "docker").write_text(FAKE_DOCKER)
+        (bin_dir / "docker").chmod(0o755)
+        self.docker([])
         self.env = dict(
             os.environ,
             PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
@@ -46,6 +69,23 @@ class CleanupTest(unittest.TestCase):
             "open": [self.pr(2, "OPEN", "0" * 40)],
         }
         (bin_dir / "prs.json").write_text(json.dumps(prs))
+
+    def docker(self, containers, down=False):
+        (self.root / "bin" / "docker.json").write_text(json.dumps({"containers": containers, "down": down}))
+
+    def docker_calls(self):
+        log = self.root / "bin" / "docker.log"
+        return log.read_text().splitlines() if log.exists() else []
+
+    def sleeper(self, cwd, setup=""):
+        cwd.mkdir(parents=True, exist_ok=True)
+        code = f"import signal, time\n{setup}\nprint(flush=True)\ntime.sleep(60)"
+        process = subprocess.Popen([sys.executable, "-I", "-c", code], cwd=cwd, stdout=subprocess.PIPE)
+        self.addCleanup(process.stdout.close)
+        self.addCleanup(process.wait)
+        self.addCleanup(process.kill)
+        process.stdout.readline()
+        return process
 
     def git(self, cwd, *args):
         result = subprocess.run(["git", "-C", str(cwd), *args], env=self.env, capture_output=True, text=True, check=True)
@@ -258,7 +298,7 @@ class CleanupTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         path = (self.root / "trees" / "wip").as_posix()
         self.assertEqual(
-            result.stdout.splitlines(),
+            [line for line in result.stdout.splitlines() if not line.startswith("skip: ")],
             [
                 f"overriding keep (no PR): wip {path}",
                 f"+ git worktree remove --force {path}",
@@ -287,6 +327,132 @@ class CleanupTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
         self.assertEqual(self.branches(), {"main", "side", "done", "open", "wip"})
         self.assertTrue(self.app.is_dir())
+
+    @unittest.skipUnless(os.name == "posix" and shutil.which("lsof"), "needs lsof")
+    def test_remove_stops_only_processes_running_under_the_target(self):
+        trees = self.root / "trees"
+        server = self.sleeper(trees / "done")
+        stubborn = self.sleeper(trees / "done" / "web", "signal.signal(signal.SIGTERM, signal.SIG_IGN)")
+        kept = [self.sleeper(trees / "open"), self.sleeper(trees / "done-sibling")]
+        (trees / "done" / "web").rmdir()
+        for args in ((), ("--only", "done"), ("--remove", "done", "wip")):
+            self.run_script(*args)
+            self.assertIsNone(server.poll(), args)
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(server.wait(timeout=10), -signal.SIGTERM)
+        self.assertEqual(stubborn.wait(timeout=10), -signal.SIGKILL)
+        self.assertEqual([process.poll() for process in kept], [None, None])
+        self.assertIn(f"stopping process {server.pid} ", result.stdout)
+        self.assertFalse((trees / "done").exists())
+
+    @unittest.skipUnless(os.name == "posix" and shutil.which("lsof"), "needs lsof")
+    def test_remove_spares_itself_and_its_ancestors(self):
+        done = self.root / "trees" / "done"
+        self.docker([["c1", "unlabelled", "", ""]])
+        result = subprocess.run(
+            ["sh", "-c", '"$0" "$@" && echo alive', sys.executable, "-I", str(SCRIPT), str(self.app), "--remove", "done"],
+            cwd=done, env=self.env, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines()[-1], "alive")
+        self.assertNotIn("stopping", result.stdout)
+        self.assertEqual(self.docker_calls(), [])
+
+    @unittest.skipUnless(os.name == "posix", "fake docker is a shebang script")
+    def test_remove_deletes_only_containers_started_under_the_target(self):
+        trees = self.root / "trees"
+        self.docker([
+            ["c1", "compose-root", str(trees / "done"), ""],
+            ["c2", "label-below", "", str(trees / "done" / "web")],
+            ["c3", "compose-kept", str(trees / "open"), ""],
+            ["c4", "label-sibling", "", str(trees / "done-sibling")],
+            ["c5", "unlabelled", "", ""],
+        ])
+        self.run_script("--only", "done")
+        self.assertEqual(self.docker_calls(), [])
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.docker_calls(), ["rm -f c1", "rm -f c2"])
+        self.assertIn("removing container c1 compose-root", result.stdout.splitlines())
+
+    @unittest.skipUnless(os.name == "posix", "fake docker is a shebang script")
+    def test_docker_daemon_down_does_not_block_removal(self):
+        self.docker([], down=True)
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("skip: docker unavailable", result.stdout)
+        self.assertFalse((self.root / "trees" / "done").exists())
+
+    @unittest.skipUnless(os.name == "posix", "needs symlinks")
+    def test_missing_lsof_and_docker_do_not_block_removal(self):
+        bin_dir = self.root / "bin"
+        (bin_dir / "docker").unlink()
+        (bin_dir / "git").symlink_to(shutil.which("git"))
+        (bin_dir / "python3").symlink_to(sys.executable)
+        self.env["PATH"] = str(bin_dir)
+        result = self.run_script("--remove", "done")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("skip: lsof not found", result.stdout)
+        self.assertIn("skip: docker unavailable", result.stdout)
+        self.assertFalse((self.root / "trees" / "done").exists())
+
+
+class UnitTest(unittest.TestCase):
+    @unittest.skipUnless(os.name == "posix", "needs symlinks")
+    def test_under_resolves_symlinks_and_rejects_siblings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            real = Path(tmp).resolve() / "done"
+            (real / "web").mkdir(parents=True)
+            link = real.with_name("link")
+            link.symlink_to(real)
+            self.assertTrue(cleanup.under(real / "web", link))
+            self.assertTrue(cleanup.under(link / "web", real))
+            self.assertTrue(cleanup.under(link, real))
+            self.assertFalse(cleanup.under(f"{real}-2", real))
+            self.assertFalse(cleanup.under("/", real))
+
+    @unittest.skipUnless(os.name == "posix", "needs posix paths")
+    def test_ancestors_above_another_users_process_are_spared(self):
+        outputs = {
+            "lsof": "p10\ncterminal\nn/trees/done\np30\ncpython\nn/trees/done\np40\ncserver\nn/trees/done\n",
+            "ps": "  10     1\n  20    10\n  30    20\n  40     1\n",
+        }
+        run = lambda args, **kwargs: subprocess.CompletedProcess(args, 0, outputs[args[0]])
+        with mock.patch.object(cleanup.subprocess, "run", run), mock.patch.object(cleanup.os, "getpid", lambda: 30):
+            self.assertEqual(cleanup.processes_under("/trees/done"), {40: "server"})
+
+    @unittest.skipUnless(os.name == "posix", "needs SIGKILL")
+    def test_process_started_during_the_grace_is_not_killed(self):
+        scans = iter([{1: "server"}])
+        with (
+            mock.patch.object(cleanup.shutil, "which", return_value="lsof"),
+            mock.patch.object(cleanup, "processes_under", lambda root: next(scans, {1: "server", 2: "late"})),
+            mock.patch.object(cleanup.time, "monotonic", count().__next__),
+            mock.patch.object(cleanup.time, "sleep"),
+            mock.patch.object(cleanup.os, "kill") as kill,
+            mock.patch("builtins.print"),
+        ):
+            cleanup.stop_processes("/trees/done")
+        self.assertEqual(kill.call_args_list, [mock.call(1, signal.SIGTERM), mock.call(1, signal.SIGKILL)])
+
+    def test_bad_container_line_or_failed_removal_does_not_skip_the_rest(self):
+        root = os.path.abspath("done")
+        listing = f"c1\tstuck\t{root}\t\nlabel tail\nc2\tnext\t{root}\t\n"
+
+        def docker(*args):
+            if args[0] == "ps":
+                return listing
+            if args[-1] == "c1":
+                raise subprocess.CalledProcessError(1, "docker")
+            return ""
+
+        with mock.patch.object(cleanup, "docker", side_effect=docker) as calls, mock.patch("builtins.print") as printed:
+            cleanup.remove_containers(root)
+        self.assertEqual(calls.call_args_list[1:], [mock.call("rm", "-f", "c1"), mock.call("rm", "-f", "c2")])
+        output = "\n".join(call.args[0] for call in printed.call_args_list)
+        self.assertIn("skip: container c1 stuck not removed", output)
+        self.assertNotIn("docker unavailable", output)
 
 
 if __name__ == "__main__":
