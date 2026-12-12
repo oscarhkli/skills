@@ -9,7 +9,7 @@ A message that asks the human to decide has four parts, in this order. It is onl
 
 Drop an item if a recorded decision, a default you can apply or a cost the human accepted already settles it. Name a person by role (repo code owner).
 
-Define each term or acronym in a clause on first use in a reply, unless the human used it earlier. Name a thing by what it is, not by a code we coined (`J-2`); the code may follow in brackets. Do a reversible, in-scope pick and report it as done in plain sentences, with no `Question:` line. An irreversible pick waits for the reply. The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
+Define each term or acronym in a clause on first use in a reply, unless the human used it earlier. Name a thing by what it is, not by a code we coined (`J-2`); the code may follow in brackets. Do a pick that principle does not leave to the human and report it as done in plain sentences, with no `Question:` line. An irreversible pick waits for the reply. The plan, the proposed slice and the slice index wait for approval. The plan reply is not a decision message, so part 4 does not apply to it.
 
 ## Sample
 
@@ -25,7 +25,7 @@ The nightly export job sometimes cannot get a database lock, because another job
 
 ### Good
 
-The retry limit is reversible, so it is reported as done: "The export now gives up after 5 tries, so a stuck run shows as failed the same morning. To undo it, revert that commit."
+Where a helper lives changes nothing a user sees, so it is reported as done: "The code that waits for the lock is now its own function inside the export job. To undo it, revert that commit."
 
 Deleting data cannot be undone, so it is asked:
 
