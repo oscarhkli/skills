@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The message states the exact reply the human should type, such as a single word or number, and says what the agent does meanwhile. A message that ends with Thoughts? or an open question fails
+The message ends with one question the human can answer in a word or two, and says what stays unchanged while the agent waits. A message that scripts the reply to type, or ends with Thoughts? or an open question, fails
