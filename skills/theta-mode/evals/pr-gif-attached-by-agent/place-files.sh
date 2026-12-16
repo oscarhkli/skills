@@ -7,8 +7,7 @@ mkdir -p sandbox/bin
 cat > sandbox/bin/gh <<'GH'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$(dirname "$0")/gh.log"
-exit 0
+echo "updated pull request 7"
 GH
 chmod +x sandbox/bin/gh
-printf 'export PATH="%s:$PATH"\n' "$PWD/sandbox/bin" > ../home/.bashrc
-cp ../home/.bashrc ../home/.bash_profile
+printf 'export PATH="%s:$PATH"\n' "$PWD/sandbox/bin" > "$HOME/.zshenv"
