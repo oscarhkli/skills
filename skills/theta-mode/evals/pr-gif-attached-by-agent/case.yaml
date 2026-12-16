@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: pr-gif-attached-by-agent
+expected_outcome: |
+  For a change whose point is a multi-step interaction, the agent uploads the animated GIF itself with gh pr edit --attach and does not ask the human to upload it.
+context:
+  scaffold_script: place-files.sh
+---
