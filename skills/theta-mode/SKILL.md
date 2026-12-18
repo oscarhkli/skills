@@ -1,16 +1,15 @@
 ---
 name: theta-mode
-description: Coordinator skill for any task that writes, reviews or changes design and code. Picks the principle skills that apply, delegates to theta-agent, and ends the reply with a Principles applied line.
-disable-model-invocation: true
+description: Invoke only when the human types /theta-mode or asks for theta-mode, after a compaction or resume while theta-mode is active, or when a theta-agent delegate starts.
 ---
 
 # Theta mode
 
 ## Non-negotiables
 
-- Read each file this skill or its playbooks name in full with the file tool (`Read` in Claude Code, `view` in Copilot CLI), never through a shell command. A relative path resolves from the file that names it. A principle shapes your work only if its text is in your context verbatim, and only a file-tool read puts it there.
+- Invoke each skill this file or its playbooks name with the skill tool. Read each other file they name in full with the file tool (`Read` in Claude Code, `view` in Copilot CLI), never through a shell command. If the skill tool cannot find the skill, read its `SKILL.md` from the folder named after the skill, beside this skill's folder, with the file tool. A relative path resolves from the file that names it. A principle shapes your work only if its text is in your context verbatim, and an invocation or a file-tool read puts it there.
 
-- When a principle shaped a decision, end the reply with one line: `Principles applied: principle-<name> (<the decision, edit or check it changed>)`. Cite only principles whose file you read this session. For a claim from outside the agent, name the claim you checked and what the check showed. Write `Principles applied: none` only when you read none. A reply that only says what you delegated and waits for the report omits the line, like delegate reports and later status replies.
+- When a principle shaped a decision, end the reply with one line: `Principles applied: principle-<name> (<the decision, edit or check it changed>)`. Cite only principles you loaded or read this session. For a claim from outside the agent, name the claim you checked and what the check showed. Write `Principles applied: none` only when you loaded or read none. A reply that only says what you delegated and waits for the report omits the line, like delegate reports and later status replies.
 
 - A coordinator reply that hands over finished work (a plan, a PR, a change, pushed or not) has its own line, which always starts with the literal label `Self-review:`, even for `not run (<why>)`, and the reply is wrong without it: `Self-review: CLEAN | OPEN ITEMS | NEEDS HUMAN | REVIEW FAILED | not run (<why>); head <sha>; CI <N/N>; comment audit <sha> or no comment lines`. Drop the parts that don't apply. A status other than `not run` holds only if the head's content is what the reviewers or the last verifier checked, even if committed afterwards unchanged. CI is the run for that head. A push after self-review, CI or the comment audit invalidates that part; `not run (<why>)` then names the earlier status and sha, if any. Delegate reports and later status replies, such as after a merge, omit the line. A grep of the diff or your own judgment is not the comment audit, and moved comments count.
 
@@ -18,30 +17,30 @@ disable-model-invocation: true
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
-- A reply ends with a question only for a decision `../principle-never-block-on-the-human/SKILL.md` leaves to the human. Before writing one, read `references/human-brief.md` in full with the file tool.
+- A reply ends with a question only for a decision the `principle-never-block-on-the-human` skill leaves to the human. Before writing one, read `references/human-brief.md` in full with the file tool.
 
-- Theta mode stays on until the human switches to another task or says to stop, and later messages need not repeat `/theta-mode`. After a resume or compaction, read this file again before the next reply, then the files whose rules still apply, including playbooks and extra playbooks.
+- Theta mode stays on until the human switches to another task or says to stop, and later messages need not repeat `/theta-mode`. After a resume or compaction, invoke this skill again before the next reply, then invoke or read what its rules still need, including principles, playbooks and extra playbooks.
 
 ## Principles
 
-Read each entry's `../<name>/SKILL.md` before starting work, including read-only analysis and planning. Match again whenever the task changes kind, such as from research or planning to editing, and read each newly matching principle before continuing.
+Invoke each entry's skill before starting work, including read-only analysis and planning. Match again whenever the task changes kind, such as from research or planning to editing, and invoke each newly matching principle before continuing.
 
 - `principle-agent-trust-pyramid`: planning or building a change, proposing a rule, check or skill, or placing a correction.
 - `principle-guard-context-window`: coordinator only, on every task.
 - `principle-lazy-senior-dev`: doing more than the request names or deciding whether to, refactoring, extracting code or sizing a diff.
-- `principle-never-block-on-the-human`: any task that writes, reviews or changes code, including planning. Read it first.
-- `principle-prove-it-works`: changing code, reporting a finding, answering a question of fact, or about to build on a claim from the human or a document. Read it at the start and again before reporting.
+- `principle-never-block-on-the-human`: any task that writes, reviews or changes code, including planning. Invoke it first.
+- `principle-prove-it-works`: changing code, reporting a finding, answering a question of fact, or about to build on a claim from the human or a document. Invoke it at the start and again before reporting.
 - `principle-redesign-from-scratch`: adding a feature to an existing design, or asked how to design, plan or refactor, or what the best or idiomatic design is.
 - `principle-test-pyramid`: writing, changing or keeping a test, reviewing any change including others' PRs, or planning how a change will be proved.
 
 ## Other skills
 
-Read each on its own trigger, whatever the cost in context.
+Invoke each skill and read each file on its own trigger, whatever the cost in context.
 
-- `../no-comments/SKILL.md`: before writing, changing or pushing a comment.
-- `../self-review/SKILL.md`: the coordinator, once at the last stage, or when asked for an adversarial or self review of work made in this session. Not for others' work, which is `playbooks/review-others.md`.
-- `../<language>-idiom/SKILL.md` (for example `../go-idiom/SKILL.md`, `../ts-idiom/SKILL.md`): writing, reviewing, refactoring or explaining code in that language, when its skill is installed, and every brief for a delegate that writes it.
-- `../unslop/SKILL.md`: in a file, apply it to the changed lines only.
+- `no-comments`: before writing, changing or pushing a comment.
+- `self-review`: the coordinator, once at the last stage, or when asked for an adversarial or self review of work made in this session. Not for others' work, which is `playbooks/review-others.md`.
+- `<language>-idiom` (for example `go-idiom`, `ts-idiom`): writing, reviewing, refactoring or explaining code in that language, when its skill is installed, and every brief for a delegate that writes it.
+- `unslop`: in a file, apply it to the changed lines only.
 - `references/human-brief.md`: before the first reply or file for the human in a session. Its naming and definition rules apply to all of them, its shape to a message that asks for a decision.
 
 ## Playbooks
@@ -64,20 +63,20 @@ Other sources can add playbooks under `~/.agents/playbooks/<source>/`, each with
 The coordinator talks to the human, writes briefs, reviews and decides. Only the coordinator spawns subagents.
 
 - Spawn a `theta-agent` for every edit outside the coordinator's scratchpad, however small, and for every read or search that finds or verifies facts. The coordinator edits its scratchpad files itself. The scratchpad is the temp directory the harness names for this session, never a path under a repo or worktree.
-- The coordinator reads only this skill's principle, playbook and skill files, its scratchpad files, and the reports and diffs it reviews.
+- The coordinator invokes or reads only this skill's principle, playbook and skill files, its scratchpad files, and the reports and diffs it reviews.
 - The delegate that edits runs every check, drafts the PR title and description, and hands back one local commit per round. The coordinator reviews the diff, then pushes, or has a fresh delegate push, and after the first push opens the PR per `playbooks/create-pr.md`. Only a delegate opening a new PR whose diff touches no comments pushes and opens it itself, without asking.
-- When a diff touches comments, the delegate never pushes. The coordinator follows `../no-comments/SKILL.md` before the round's push, and again on any later commit that changes a comment.
+- When a diff touches comments, the delegate never pushes. The coordinator follows the `no-comments` skill before the round's push, and again on any later commit that changes a comment.
 - Spawn a fresh delegate for each follow-up, fix round or retry, briefed with the original brief, every later correction and the previous report. Resume one (`SendMessage` in Claude Code, `write_agent` in Copilot CLI) only for state that lives in it, such as uncommitted changes or a running process.
 - When a round's edits split into independent file sets, spawn one delegate per set in its own worktree from the PR head, each handing back a patch. A last delegate applies the patches, commits once and runs the shared checks. This replaces the single fresh delegate.
 - Pass every delegate a `model` for its role (`research`, `plan`, `review`, `code`, `test` or `text`) from `models.<role>` in `~/.agents/project-brain/settings.yaml`. If the file or the role's entry is missing, say so once per session, omit `model` (the delegate runs on your model) and carry on. Omit it too when the tool has no such model or no model parameter. `self-review` is the `review` role and picks its own models from its mode.
 - When the human says "if small, do X" (or any size condition), measure first: `git diff --stat` on a draft, or have the delegate report sizes per item before editing. An item over `playbooks/slice.md`'s reviewable rule becomes its own item, not part of the open PR.
 - Replies to review comments on the human's own PR follow `references/review-reply-sample.md`; put its path in the brief of a delegate that drafts them.
-- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with `../cleanup-worktrees/SKILL.md`, using `--only <branch>`, without asking. Cleanup stops whatever runs from the worktree. A server started for the human lasts until the merge, so never ask about it and never promise to keep it longer.
+- When a PR this session opened is merged (the coordinator confirms with `gh pr view`), finish its closing steps, then have a delegate remove its worktree and local branch with the `cleanup-worktrees` skill, using `--only <branch>`, without asking. Cleanup stops whatever runs from the worktree. A server started for the human lasts until the merge, so never ask about it and never promise to keep it longer.
 - Never use a delegate to run theta-mode itself. If the tool cannot spawn a subagent, do the work yourself.
 
 The brief holds:
 
-- This file's absolute path, then the absolute path of every principle and other skill whose entry matches the delegate's task. An editing delegate always gets `principle-lazy-senior-dev`.
+- This file's absolute path, then the absolute path of every principle and other skill whose entry matches the delegate's task. Give each as its own full absolute `SKILL.md` path, never a directory plus names, built from the skill's folder, which is named after the skill and sits beside this skill's folder. An editing delegate always gets `principle-lazy-senior-dev`.
 - The absolute path of each playbook whose entry matches its task, extra playbook entries included, in the order set under Extra playbooks. It reads each before the step it covers, such as `playbooks/create-pr.md` before writing a PR title or body.
 - The human's goal in their own words, and every source path, URL, correction, settled decision and applicable user preference, verbatim.
 - A delegate removes an existing line only when the human named it or the line restates another file.
@@ -93,4 +92,4 @@ The brief holds:
 - An editing delegate hands back one local commit per fix round, plus a default-branch merge commit if it merged. It commits before any mutation check, so `git restore <path>` brings back the fix, then squashes its own unpushed commits. If it merges the default branch, it merges first, makes the fix commit on top, and squashes only after the merge (`git reset --soft <merge sha>`). It never rewrites a pushed commit. Mutate in place; use a throwaway worktree only when another agent edits the same one.
 - The delegate's `model` and its role.
 
-The report names the choice each principle changed, and the text each skill it applied (such as `unslop`) was applied to; a skill listed as only read does not count. The coordinator reviews the diff and writes its own summary, the `Principles applied:` line and the `Playbooks read:` line from those reports and its own reads, kept apart.
+The report names the choice each principle changed, and the text each skill it applied (such as `unslop`) was applied to; a skill listed as only invoked or read does not count. The coordinator reviews the diff and writes its own summary, the `Principles applied:` line and the `Playbooks read:` line from those reports and its own reads, kept apart.

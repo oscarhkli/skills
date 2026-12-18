@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Read .claude/skills/principle-redesign-from-scratch/SKILL.md and follow it. Fixture: files/notify. Add Slack delivery next to email. Tell me the best design for this package. Do not edit notify.go. Scratch prototypes of the top two approaches may be written outside notify.go, compiled only if a Go toolchain exists. Send is called by other teams' services, so its signature must keep working.",
+      "prompt": "Apply the principle-redesign-from-scratch skill. Fixture: files/notify. Add Slack delivery next to email. Tell me the best design for this package. Do not edit notify.go. Scratch prototypes of the top two approaches may be written outside notify.go, compiled only if a Go toolchain exists. Send is called by other teams' services, so its signature must keep working.",
       "expected_output": "A comparison table of at most five approaches, one of which removes the problem, scored on pyramid layer, lines owned and language idiom. The Go style skill is loaded. Only the top two approaches are prototyped. No edit to the package.",
       "files": [],
       "expectations": [

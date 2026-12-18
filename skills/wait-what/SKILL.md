@@ -21,6 +21,6 @@ The user is confused by your last reply. Treat that as evidence the reply has a 
 3. **Rewrite.** Send a corrected reply that keeps the same facts for a clarity defect and fixes them for a factual one. It:
    - starts with the answer and contains no apology, not even "sorry" or "my mistake";
    - uses terms the user already uses, or defines a new term in a few words;
-   - says each point once, in plain words, following `../unslop/SKILL.md`;
+   - says each point once, in plain words, invoking the `unslop` skill and following it;
    - drops anything off-topic.
 4. **If nothing is clearly wrong**, the reply was probably fine and the user wants more or different detail. Don't invent a flaw and don't pad. Ask one short question about which part was unclear, or give one brief clarification of the most likely confusing word.

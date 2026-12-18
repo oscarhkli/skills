@@ -2,7 +2,7 @@
 
 My personal agent skills, written once and usable across Claude Code, GitHub Copilot, and Cursor. Each skill is a folder with a `SKILL.md` (the open Agent Skills format) under `skills/`.
 
-All `principle-*` skills except `principle-never-block-on-the-human` are manual-only (`disable-model-invocation: true`). They are also meant to be quoted from `CLAUDE.md` or equivalent instruction files, so agents read them when making decisions.
+The model can invoke every skill except `retro`, which is manual-only (`disable-model-invocation: true`).
 
 ## Install (deploy)
 

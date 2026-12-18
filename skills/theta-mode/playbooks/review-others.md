@@ -4,7 +4,7 @@ Use it when drafting review comments on someone else's document or code for the 
 
 ## Drafting findings
 
-Read `../../principle-test-pyramid/SKILL.md` before drafting comments.
+Invoke the `principle-test-pyramid` skill before drafting comments.
 
 Give each finding in these parts, in plain words:
 

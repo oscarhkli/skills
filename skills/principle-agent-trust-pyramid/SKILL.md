@@ -1,7 +1,6 @@
 ---
 name: principle-agent-trust-pyramid
-description: Put a change, rule or correction in the highest layer that works, from codebase down to human review.
-disable-model-invocation: true
+description: Invoke while theta-mode is active, when planning or building a change, proposing a rule, check or skill, or placing a correction.
 ---
 
 # Agent Trust Pyramid

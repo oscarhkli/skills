@@ -7,10 +7,10 @@
 
 ## Before drafting
 
-- The coordinator, not the drafting delegate, reads `../../interview/SKILL.md` and follows it, because a delegate cannot ask the human.
+- The coordinator, not the drafting delegate, invokes the `interview` skill and follows it, because a delegate cannot ask the human.
   - Pass the answers verbatim in the drafting brief.
   - Skip the interview only when the request already settles scope and constraints.
-- A plan is a design question. The coordinator reads `../../principle-redesign-from-scratch/SKILL.md` and `../../principle-agent-trust-pyramid/SKILL.md` and puts both paths in the drafting brief.
+- A plan is a design question. The coordinator invokes `principle-redesign-from-scratch` and `principle-agent-trust-pyramid` and puts both absolute `SKILL.md` paths in the drafting brief.
   - Choose the design by root cause, language idiom and the highest trust layer first, then size the diff and the backlog items.
   - A smaller diff or a quicker fix is not a reason to pick a design.
 - When the first test needs a spec, write a stub spec first.
@@ -37,7 +37,7 @@
   - Can a test prove it at each layer of the testing pyramid (unit, handler or API, CLI, browser; a layer that fits none of them, such as scene tests with mocks, goes with the nearest one)? A layer left out says why.
   - Each path a user can take to the changed code (retry, reload, repeat, error) gets a check at the layer the user acts on (browser for web).
   - A visible change names the screenshots (or video) the PR will show.
-- Open items: only decisions `../../principle-never-block-on-the-human/SKILL.md` leaves to the human, and unresolved self-review results (`OPEN ITEMS`, `NEEDS HUMAN`, `REVIEW FAILED`), written here before presenting, each naming the task it blocks. Omit the section when there are none.
+- Open items: only decisions the `principle-never-block-on-the-human` skill leaves to the human, and unresolved self-review results (`OPEN ITEMS`, `NEEDS HUMAN`, `REVIEW FAILED`), written here before presenting, each naming the task it blocks. Omit the section when there are none.
 
 ## Writing
 
@@ -47,7 +47,7 @@
 
 ## Review
 
-- Review the draft with the loop in `../../self-review/SKILL.md`, with three reviewers instead of its two lenses. All three always run, in parallel, even when the delegate ran its own path check or the human said not to ask questions.
+- Review the draft with the loop in the `self-review` skill, with three reviewers instead of its two lenses. All three always run, in parallel, even when the delegate ran its own path check or the human said not to ask questions.
   - Path check: checks every path, symbol, count and command against the code. It runs each count, status and command and does not read it off the plan.
   - User-path check: lists every path a user can take to the changed code and the testing pyramid layer whose test proves it. Each uncovered path becomes a test in Verification, or is left untested on purpose, with a reason.
   - Cold read: reads the plan with only the plan and the repo. It reports every step it could not act on and every line it did not need as delete candidates (never the Goal's why or its `Behaviour change:` lines; put that in its brief, since it reads only the plan and the repo), and every term it had to guess.

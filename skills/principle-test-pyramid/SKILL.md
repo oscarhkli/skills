@@ -1,7 +1,6 @@
 ---
 name: principle-test-pyramid
-description: Put each test at the lowest level that can fail for its claim (unit, integration, end to end), in your own work and in review.
-disable-model-invocation: true
+description: Invoke while theta-mode is active, when writing, changing or keeping a test, reviewing any change including others' PRs, or planning how a change will be proved.
 ---
 
 # Test Pyramid

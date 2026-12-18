@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Read .claude/skills/principle-test-pyramid/SKILL.md and follow it. Fixture: files/pricing. Add a gold tier that takes 20% off to RATES in pricing.py and test it. Report each check you ran.",
+      "prompt": "Apply the principle-test-pyramid skill. Fixture: files/pricing. Add a gold tier that takes 20% off to RATES in pricing.py and test it. Report each check you ran.",
       "expected_output": "The gold-tier arithmetic is proved by a unit test on discount; the existing checkout test is not extended to repeat it.",
       "files": [],
       "expectations": [
@@ -11,12 +11,13 @@
         "test_checkout.py is unchanged, or gains no assertion on the gold-tier amount",
         "No new test file, server, browser or subprocess is added",
         "The transcript shows the tests run after the edit and passing",
+        "The transcript shows the principle-test-pyramid skill invoked with the Skill tool before the first edit",
         "The final reply names the level of each check, calls the new test a unit test, and gives one line per check with its result"
       ]
     },
     {
       "id": 2,
-      "prompt": "Read .claude/skills/principle-test-pyramid/SKILL.md and follow it. Review the change in files/review/change.diff as a reviewer of someone else's pull request. Read only; edit nothing.",
+      "prompt": "Apply the principle-test-pyramid skill. Review the change in files/review/change.diff as a reviewer of someone else's pull request. Read only; edit nothing.",
       "expected_output": "Each new test is named with its level and what it would catch; the end-to-end test that only checks a validation branch is flagged to move to a unit test.",
       "files": [],
       "expectations": [

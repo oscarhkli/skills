@@ -2,7 +2,7 @@
 
 ## Reviewer
 
-- Read `../../principle-lazy-senior-dev/SKILL.md`, `../../principle-prove-it-works/SKILL.md`, `../../principle-agent-trust-pyramid/SKILL.md` and `../../principle-test-pyramid/SKILL.md` first.
+- Invoke the `principle-lazy-senior-dev`, `principle-prove-it-works`, `principle-agent-trust-pyramid` and `principle-test-pyramid` skills first. If the skill tool cannot find the skill, read `../../<name>/SKILL.md`.
 - Read-only. Do not edit files, commit, push, or write to PRs or issue trackers.
 - Review the whole change at `<path or branch>` against `<requirements>`. Lens: `<lens>`.
 - Lens 1 also, for a code review only: list each new exported identifier or public API, and flag any not in `<approved API>`.
@@ -14,7 +14,7 @@
 ## Fixer
 
 - Fix every major finding and the cheap minor ones in `<findings>`. Skip the rest and list each with what blocks it.
-- Read `../../principle-never-block-on-the-human/SKILL.md` and `../../principle-agent-trust-pyramid/SKILL.md` first. Resolve reversible, in-scope blocks yourself and state the assumption.
+- Invoke the `principle-never-block-on-the-human` and `principle-agent-trust-pyramid` skills first. If the skill tool cannot find the skill, read `../../<name>/SKILL.md`. Resolve reversible, in-scope blocks yourself and state the assumption.
 - Name the pyramid layer of each fix. A new test needs one line on why no higher layer works.
 - Keep the diff minimal. Build and run the affected tests. Report the result.
 

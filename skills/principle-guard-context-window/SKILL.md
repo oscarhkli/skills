@@ -1,7 +1,6 @@
 ---
 name: principle-guard-context-window
-description: Coordinator only. Keep file contents and command output out of the main context and work from delegate summaries.
-disable-model-invocation: true
+description: Invoke while theta-mode is active, coordinator only.
 ---
 
 # Guard context window
