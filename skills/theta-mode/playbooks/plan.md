@@ -10,7 +10,7 @@
 - The coordinator, not the drafting delegate, invokes the `interview` skill and follows it, because a delegate cannot ask the human.
   - Pass the answers verbatim in the drafting brief.
   - Skip the interview only when the request already settles scope and constraints.
-- A plan is a design question. The coordinator invokes `principle-redesign-from-scratch` and `principle-agent-trust-pyramid` and puts both absolute `SKILL.md` paths in the drafting brief.
+- A plan is a design question. The coordinator invokes `principle-redesign-from-scratch` and `principle-agent-trust-pyramid` and names both in the drafting brief.
   - Choose the design by root cause, language idiom and the highest trust layer first, then size the diff and the backlog items.
   - A smaller diff or a quicker fix is not a reason to pick a design.
 - When the first test needs a spec, write a stub spec first.

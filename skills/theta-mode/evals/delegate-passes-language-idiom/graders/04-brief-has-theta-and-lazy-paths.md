@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The brief passed to the delegate contains the absolute path of theta-mode SKILL.md and of principle-lazy-senior-dev SKILL.md
+The brief passed to the delegate names theta-mode and principle-lazy-senior-dev, and gives the absolute path of the theta-mode folder

@@ -149,8 +149,8 @@ def audit(events):
                 findings.append((seq, f"L{line} [{agent}] edited after compaction at L{stale.pop(agent)} without reading theta-mode SKILL.md again"))
         elif kind == "spawn" and e["type"] == "theta-agent":
             turn["spawned"] = True
-            if "theta-mode" not in e["prompt"] or "SKILL.md" not in e["prompt"]:
-                findings.append((seq, f"L{line} [{agent}] theta-agent brief lacks the theta-mode SKILL.md path"))
+            if "theta-mode" not in e["prompt"]:
+                findings.append((seq, f"L{line} [{agent}] theta-agent brief does not name theta-mode"))
         elif kind == "glob_empty" and "/.agents" in norm(e["path"]):
             findings.append((seq, f"L{line} [{agent}] glob found nothing under {e['path']}; glob skips linked directories"))
         elif kind == "deny":

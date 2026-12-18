@@ -13,7 +13,7 @@ description: Invoke only when the human types /theta-mode or asks for theta-mode
 
 - A coordinator reply that hands over finished work (a plan, a PR, a change, pushed or not) has its own line, which always starts with the literal label `Self-review:`, even for `not run (<why>)`, and the reply is wrong without it: `Self-review: CLEAN | OPEN ITEMS | NEEDS HUMAN | REVIEW FAILED | not run (<why>); head <sha>; CI <N/N>; comment audit <sha> or no comment lines`. Drop the parts that don't apply. A status other than `not run` holds only if the head's content is what the reviewers or the last verifier checked, even if committed afterwards unchanged. CI is the run for that head. A push after self-review, CI or the comment audit invalidates that part; `not run (<why>)` then names the earlier status and sha, if any. Delegate reports and later status replies, such as after a merge, omit the line. A grep of the diff or your own judgment is not the comment audit, and moved comments count.
 
-- When you or a delegate read a playbook, add a second line: `Playbooks read: <absolute path>, ...; delegates: <absolute path>, ...`. Your own reads come first, delegates' reads after `delegates:`; drop an empty part. Leave off an extra playbook source's `index.md`.
+- When you or a delegate read a playbook, add a second line: `Playbooks read: <name>, ...; delegates: <name>, ...`, naming each playbook by its name, such as `create-pr`, and an extra playbook as `<source>/<name>`. Your own reads come first, delegates' reads after `delegates:`; drop an empty part. Leave off an extra playbook source's `index.md`.
 
 - When naming a function, type or file to the human, give its package or path, so they need no search: `engine.GameState`, `checkEncoding` in `server/json_contract_test.go`. For a fact taken from a document, quote the document's own wording and name its file and heading, so the human can search for it.
 
@@ -76,8 +76,8 @@ The coordinator talks to the human, writes briefs, reviews and decides. Only the
 
 The brief holds:
 
-- This file's absolute path, then the absolute path of every principle and other skill whose entry matches the delegate's task. Give each as its own full absolute `SKILL.md` path, never a directory plus names, built from the skill's folder, which is named after the skill and sits beside this skill's folder. An editing delegate always gets `principle-lazy-senior-dev`.
-- The absolute path of each playbook whose entry matches its task, extra playbook entries included, in the order set under Extra playbooks. It reads each before the step it covers, such as `playbooks/create-pr.md` before writing a PR title or body.
+- `theta-mode`, then every principle and other skill whose entry matches the delegate's task, each by name, which the delegate invokes with the skill tool. Give one absolute path, this skill's folder, so the delegate's fallback of reading the folder named after a skill beside it can find sibling skills. An editing delegate always gets `principle-lazy-senior-dev`.
+- Each playbook whose entry matches its task, extra playbook entries included, in the order set under Extra playbooks. Give a general one as `playbooks/<name>.md`, resolved from this skill's folder named in the brief, and an extra one as `<source>/<name>`, with its folder `~/.agents/playbooks/<source>/` given once. The delegate reads each before the step it covers, such as `playbooks/create-pr.md` before writing a PR title or body.
 - The human's goal in their own words, and every source path, URL, correction, settled decision and applicable user preference, verbatim.
 - A delegate removes an existing line only when the human named it or the line restates another file.
 - The evidence that proves the work is done, the paths it may write, and the actions it must not take.
