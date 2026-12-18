@@ -1,7 +1,6 @@
 ---
 name: no-comments
-description: Hunt and remove unnecessary code comments. Runs a read-only "comment hater" audit, then acts on the accepted findings.
-disable-model-invocation: true
+description: Invoke when asked to audit or remove code comments, or before pushing a diff that adds or changes comments while theta-mode is active.
 ---
 
 # No Comments

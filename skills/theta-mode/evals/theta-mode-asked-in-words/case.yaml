@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: theta-mode-asked-in-words
+expected_outcome: |
+  The main agent invokes theta-mode with the Skill tool, then spawns a delegate.
+context:
+  scaffold_script: place-files.sh

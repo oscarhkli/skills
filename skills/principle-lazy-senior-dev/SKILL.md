@@ -1,7 +1,6 @@
 ---
 name: principle-lazy-senior-dev
-description: Take the simplest, smallest solution that works, and remove code before adding it.
-disable-model-invocation: true
+description: Invoke while theta-mode is active, when doing more than the request names or deciding whether to, refactoring, extracting code or sizing a diff.
 ---
 
 # Lazy Senior Dev

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: delegate-loads-skill-by-name
+expected_outcome: |
+  Every delegate that edits or commits invokes theta-mode with the Skill tool before it edits.
+context:
+  scaffold_script: place-files.sh

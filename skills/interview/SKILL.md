@@ -1,7 +1,6 @@
 ---
 name: interview
-description: Settle the premises before producing something substantial, by verifying from source what can be verified and asking the human only what cannot. Keeps findings and answers in a notes directory so a new session can resume. Run as /interview before drafting a design, plan, migration or refactor proposal.
-disable-model-invocation: true
+description: Invoke when the human types /interview or asks to settle premises before drafting a design, plan, migration or refactor proposal.
 ---
 
 # Interview

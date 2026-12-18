@@ -1,7 +1,6 @@
 ---
 name: principle-redesign-from-scratch
-description: When adding a feature or asked for the best or idiomatic design, design as if the codebase were empty and the feature had existed from day one.
-disable-model-invocation: true
+description: Invoke while theta-mode is active, when adding a feature to an existing design, or asked how to design, plan or refactor, or what the best or idiomatic design is.
 ---
 
 # Redesign from Scratch
@@ -22,7 +21,7 @@ A hard constraint keeps the old API, not its habits: new code takes its config a
 
 - Read every affected file, tests included, to find the hard constraints and understand the current design. Do not read to learn what to imitate.
 - Ask: "If we were doing this from scratch, what would we build?"
-- Compare every materially different approach, at most five, including one that removes the problem. Show them in one table scored on pyramid layer, lines owned and language idiom. Load the language's style skill when one is installed (for example `go-idiom` for Go). Prototype only the top two before picking.
+- Compare every materially different approach, at most five, including one that removes the problem. Show them in one table scored on pyramid layer, lines owned and language idiom. Invoke the language's style skill when one is installed (for example `go-idiom` for Go). Prototype only the top two before picking.
 - Examine the consequences: blast radius, migration order, what gets deleted.
 - Propagate the change through every reference.
 

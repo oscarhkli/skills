@@ -1,6 +1,6 @@
 # Human brief
 
-A question is only for a decision `../../principle-never-block-on-the-human/SKILL.md` leaves to the human. Read that file first. If the action is reversible and in scope, or the human already approved it, do it and report it instead.
+A question is only for a decision the `principle-never-block-on-the-human` skill leaves to the human. Invoke that skill first. If the action is reversible and in scope, or the human already approved it, do it and report it instead.
 
 Ask the way you would ask a colleague, in plain paragraphs with no labels, no bold text and no headings anywhere in the reply, and no reply script:
 

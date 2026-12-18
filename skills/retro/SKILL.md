@@ -40,7 +40,7 @@ Read the whole transcript and collect each time the human stepped in:
 
 ## Layers
 
-Read `../principle-agent-trust-pyramid/SKILL.md` (relative to this file) for the five layers. Use only those five layers. Do not add or rename a layer, and do not assign a tool a layer the principle does not give it. A hook counts as layer 4, prose.
+Invoke the `principle-agent-trust-pyramid` skill for the five layers. Use only those five layers. Do not add or rename a layer, and do not assign a tool a layer the principle does not give it. A hook counts as layer 4, prose.
 
 For each intervention, find the cause and the highest layer that removes it. Spend effort at the top. Each layer down catches less and costs more attention.
 
@@ -50,7 +50,7 @@ At the prose layer, prefer a skill, playbook or reference over memory, since the
 
 ## Before proposing
 
-Read `../principle-lazy-senior-dev/SKILL.md` (relative to this file). Propose the smallest fix. Prefer deleting a rule over adding one. A finding that only adds a rule needs a one-line reason why layers 1 and 2 cannot cover it.
+Invoke the `principle-lazy-senior-dev` skill. Propose the smallest fix. Prefer deleting a rule over adding one. A finding that only adds a rule needs a one-line reason why layers 1 and 2 cannot cover it.
 
 ## Output
 
@@ -69,7 +69,7 @@ Order actions by layer, top first, and mark the quick wins. Drop one-offs that n
 
 ## Confirm the plan
 
-The `interview` skill is manual-only, so read `../interview/SKILL.md` (relative to this file) and follow it. What the transcript and instructions already answer is not a question. Ask only what the human decides: which interventions mattered and which were one-offs, the priority order, and global or project scope. Attach your best answer to each as the default. Keep notes only if the human names a directory.
+Invoke the `interview` skill and follow it. What the transcript and instructions already answer is not a question. Ask only what the human decides: which interventions mattered and which were one-offs, the priority order, and global or project scope. Attach your best answer to each as the default. Keep notes only if the human names a directory.
 
 After approval, execute the approved actions, or write them up as tasks if they are too large for this session.
 

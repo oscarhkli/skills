@@ -1,7 +1,6 @@
 ---
 name: self-review
-disable-model-invocation: true
-description: Adversarial review of code or plan changed in this session: one full review, bounded fix-and-verify rounds, then a report.
+description: Invoke when asked for a self or adversarial review of work made in this session, or at theta-mode's last stage.
 ---
 
 # Self review
@@ -62,7 +61,7 @@ Then run these steps. Do not start a new full review.
 
 ## Open items
 
-An item stays open only when `../principle-never-block-on-the-human/SKILL.md` makes it the human's decision, or the fix changes user-visible behaviour. The escalation agent reads that principle first, as the fixer brief does.
+An item stays open only when the `principle-never-block-on-the-human` skill makes it the human's decision, or the fix changes user-visible behaviour. The escalation agent invokes that principle first, as the fixer brief does.
 
 ## Report
 
