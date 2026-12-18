@@ -1,6 +1,6 @@
 ---
 name: principle-never-block-on-the-human
-description: Apply when tempted to ask "should I do X?" on reversible, in-scope actions. Never bypass for destructive, external, costly, production, security-sensitive decisions.
+description: Invoke while theta-mode is active, when tempted to ask "should I do X?" on reversible, in-scope actions. Never bypass for destructive, external, costly, production, security-sensitive decisions.
 ---
 
 # Never Block on the Human
